@@ -96,6 +96,15 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .pips{display:flex;gap:3px;margin-top:3px}
 .pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--blood)}
 .pips i.on{background:var(--blood)}
+/* wanted 0..10: ten small dots, a notch before the patrols' line (4) and the admiral's (7), and the level as a number */
+.pips{align-items:center;gap:2px;flex-wrap:nowrap}.pips i{width:8px;height:8px;flex:none}.pips i.mark{margin-right:3px}
+.pips b{font-size:12px;margin-left:4px;color:var(--bone);font-weight:700;white-space:nowrap}
+.pips.pat i.on{background:#e07a1e;border-color:#e07a1e}.pips.adm i.on{background:#ff2a1a;border-color:#ff2a1a;box-shadow:0 0 6px #ff2a1a}.pips.adm b{color:#ff6a5a}
+#admWarn{pointer-events:auto;display:block;text-align:left;margin-top:6px;border:2px solid #ff3b2a;background:rgba(60,6,4,.88);color:#ffd9d2;border-radius:10px;padding:5px 9px;font-size:13.5px;line-height:1.25;max-width:100%;animation:admPulse 1.6s ease-in-out infinite}
+#admWarn b{display:block;color:#ff8a7a}#admWarn small{display:block;font-size:12px;opacity:.9}
+#admWarn.near{animation-duration:.7s;background:rgba(110,8,4,.92)}
+@keyframes admPulse{0%,100%{box-shadow:0 0 0 rgba(255,59,42,0)}50%{box-shadow:0 0 14px rgba(255,59,42,.85)}}
+.btn.risky{border-color:#ff3b2a!important;color:#ffb0a6!important}
 #mute,#music,#oceanBtn,#ctBtn,#worldBtn{pointer-events:auto;border:1px solid rgba(239,226,198,.15);background:rgba(10,8,6,.72);border-radius:8px;font-size:14px;padding:5px 8px}
 #actions{position:fixed;z-index:10;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px}
 .act{border:0;border-radius:50%;width:78px;height:78px;font-weight:800;font-size:17.5px;line-height:1.05;box-shadow:0 4px 0 rgba(0,0,0,.5),0 0 0 3px rgba(0,0,0,.35);position:relative;touch-action:manipulation}
@@ -125,6 +134,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .jBanner small{display:block;margin-top:8px;font-size:19px;font-weight:700;color:var(--bone);text-shadow:0 2px 6px #000}
 .jBanner.legendary b{color:#ffb02e;text-shadow:0 4px 0 #5a2a00,0 0 30px rgba(255,150,30,.95),0 6px 18px #000}
 .jBanner.badge b,.jBanner.rank b{font-size:clamp(34px,11vw,60px);color:#e9d8ff;text-shadow:0 4px 0 #3a1a5a,0 0 24px rgba(199,125,255,.75),0 6px 18px #000}
+.jBanner.wanted b{font-size:clamp(34px,11vw,60px);color:#ff5a48;text-shadow:0 4px 0 #3a0804,0 0 26px rgba(255,40,20,.9),0 6px 18px #000}
 .jBanner.goal b{font-size:clamp(28px,9vw,46px);color:#b8f08a;text-shadow:0 3px 0 #1c3a0c,0 0 18px rgba(140,230,90,.6),0 6px 18px #000}
 .jBanner.out .jbIn{animation:bannerOut .26s ease-in both}
 @keyframes stamp{0%{transform:rotate(-4deg) scale(2.6);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
@@ -315,6 +325,11 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 4deg,rgba(255,236,200,.22) 4deg 4.6deg);
   -webkit-mask:radial-gradient(circle at center,transparent 28%,#000 60%);mask:radial-gradient(circle at center,transparent 28%,#000 60%);animation:spin 3s linear infinite}
 #cut .speed.on{opacity:1}
+#cut .speed:not(.on){animation-play-state:paused} /* no spinning layer while it is invisible */
+/* with WebGL the grade, dot screen, grain, red wash and impact frames are drawn in the 3D view's last shader pass (runner.js):
+   CSS filters and blend layers over a WebGL canvas make Firefox stutter */
+#cut.gl #cutStage canvas{filter:none!important}
+#cut.gl .tone,#cut.gl #grain,#cut.gl #redwash{display:none}
 @keyframes spin{to{transform:rotate(30deg)}}
 #grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:overlay;image-rendering:pixelated}
 #cut.admiral #grain{opacity:.35}
@@ -359,8 +374,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   #bHelp{font-size:0;min-width:40px} #bHelp::before{content:'?';font-size:18px;font-weight:800}
   #bRound .init{font-size:12.5px;letter-spacing:.03em;white-space:nowrap} }
 .bchip{border:1px solid rgba(255,255,255,.25);background:rgba(10,8,6,.6);border-radius:999px;padding:6px 11px;font-size:14.5px;color:#fff}
-.bstage{position:relative;flex:1;min-height:200px}
-#bcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.bstage{position:relative;flex:1;min-height:200px;overflow:hidden}
+#bcv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation} /* battle.js sets its height: the tallest the stage has been, cut off by the stage */
 #bFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bsfx{position:absolute;font-family:var(--display);font-size:clamp(34px,11vw,72px);line-height:.9;color:#fff;-webkit-text-stroke:2.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;white-space:nowrap;animation:sfxpop 1.05s ease-out forwards}
 .bsfx.red{color:#e8201a}
@@ -532,6 +547,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <div id="hudFleet" class="lbl"></div>
   </div>
   <button id="goal" type="button" hidden><b>🎯</b> <span></span></button>
+  <button id="admWarn" type="button" hidden></button>
   <div id="combo" hidden></div>
   </div>
   <div class="hud-r">
@@ -556,7 +572,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.28.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.29.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -636,6 +652,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-OH7KPJMF.js"></script>
+<script src="game-LWXFAABN.js"></script>
 </body>
 </html>
