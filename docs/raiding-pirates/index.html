@@ -201,6 +201,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #mapsBtn.ready{animation:mapGlow 1.6s ease-in-out infinite}
 @keyframes mapGlow{50%{box-shadow:0 0 0 3px rgba(224,168,66,.5),0 0 14px 4px rgba(224,168,66,.55)}}
 #modal .lines .row.mapRow{display:block;border-bottom:0;padding:2px 0 8px}
+#modal .captPic{max-width:230px;margin:0 auto}#modal .captPic svg{width:100%;height:auto;display:block;border-radius:12px}
+#modal .btn.warnBtn small{color:#ff9a7a}
 .mapDrop{position:relative;display:flex;align-items:center;gap:12px;background:radial-gradient(ellipse at 30% 40%,#3a2c18,#1a140c);border:1px solid #6a4a26;border-radius:12px;padding:10px;overflow:hidden}
 .mdCard{flex:none;width:96px;height:96px;position:relative;transform-style:preserve-3d;animation:mdFlip 1.1s .25s cubic-bezier(.3,1.4,.5,1) both}
 .mdFace{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border-radius:6px}
@@ -372,8 +374,13 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #bRound{min-width:0}
 @media (max-width:440px){ /* small phones: the help chip becomes a "?" so the round title and who fires first stay on one line each */
   #bHelp{font-size:0;min-width:40px} #bHelp::before{content:'?';font-size:18px;font-weight:800}
-  #bRound .init{font-size:12.5px;letter-spacing:.03em;white-space:nowrap} }
+  #bRound .init{font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+  #bMode span,#bTips span{display:none} #bMode,#bTips{min-width:40px;padding:6px 9px} }
 .bchip{border:1px solid rgba(255,255,255,.25);background:rgba(10,8,6,.6);border-radius:999px;padding:6px 11px;font-size:14.5px;color:#fff}
+#bMode.on{background:#6b4a12;border-color:#e0a842;color:#ffe9b0}
+#bMode.dis{opacity:.45}
+.ord.on{border-color:#f0c350;background:#3a2a0a;box-shadow:0 0 0 2px rgba(240,195,80,.35) inset}
+#bTarget .pick{color:#ffe08a}
 .bstage{position:relative;flex:1;min-height:200px;overflow:hidden}
 #bcv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation} /* battle.js sets its height: the tallest the stage has been, cut off by the stage */
 #bFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -572,7 +579,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.29.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.30.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -605,6 +612,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div class="btop">
     <div id="bRound">1</div>
     <button type="button" class="bchip" id="bTips" hidden>💡 <span data-t>Tips</span></button>
+    <button type="button" class="bchip" id="bMode" aria-pressed="false">▦ <span data-t>Grid</span></button>
     <button type="button" class="bchip" id="bHelp" data-t>How to fight</button>
     <button type="button" class="bchip" id="bSpeed" data-t>Speed ▸</button>
   </div>
@@ -612,6 +620,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <p data-t>Each round has <b>3 steps</b>. Give each of your ships up to 3 orders, in the order you want them carried out. In every step <b>whoever started the fight acts first</b>: you, when you raid or engage; the navy, when a patrol runs you down. Merchants always act last. The red tag above each enemy shows what it will do in each step.</p>
     <p data-t><b>Round shot</b> smashes hulls. <b>Chain shot</b> shreds sails so they can't flee. <b>Grapeshot</b> and <b>muskets</b> kill crew at medium or close range. Cannons must be <b>reloaded</b> after each shot.</p>
     <p data-t><b>Close in</b> to close range, then <b>Board</b> to capture a ship and all its gold. Sinking a merchant loses most of its gold. Beaten merchants may surrender to a black flag.</p>
+    <p data-t><b>▦ Grid</b>: the ships stand on squares. Tap one of your ships, then <b>Sail</b> and a gold square (2 squares per order, 1 with torn sails). Red squares are alongside: only there can you <b>board</b>. Grapeshot and muskets reach 3 squares, cannons 6, and the aim drops with every square.</p>
   </div>
   <div class="bstage"><canvas id="bcv"></canvas><div id="bFx"></div></div>
   <div class="bpanel">
@@ -652,6 +661,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-LWXFAABN.js"></script>
+<script src="game-EQNBIF5F.js"></script>
 </body>
 </html>
