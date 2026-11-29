@@ -47,7 +47,12 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #yard .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 #yard h2{font-family:var(--display);font-weight:400;font-size:40px;margin:0;color:var(--brass);line-height:1}
 #yard .lede{margin:0;color:var(--muted);line-height:1.4}
-.stats{position:sticky;top:0;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.yardTop{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:0;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#yardPic{border-radius:12px 12px 0 0;border-bottom:0}
+#yardPic .shipPic{max-height:clamp(84px,calc(100vh - 660px),170px)}
+@media (max-height:560px){ .yardTop{position:static} } /* a phone on its side: no room to pin the picture and the numbers */
+.yardTop .stats{border-radius:0 0 12px 12px}
+.stats{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .stats .arch{grid-column:1/-1;font-family:var(--display);font-size:22px;color:var(--brass);line-height:1.1}
 .stat{display:grid;grid-template-columns:1fr auto;gap:2px 6px;font-size:14px;min-width:0}
 .stat b{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
@@ -63,6 +68,10 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .seg button{flex:1 1 0;min-width:88px;background:#120e0b;border:1px solid var(--line);border-radius:9px;padding:9px 6px;font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
 .seg button small{font-weight:400;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .seg button.on{border-color:var(--brass);background:#2a2012;color:var(--brass)}
+.seg.masts button{min-width:140px;text-align:center}
+.seg button small:empty{display:none}
+.seg button small.need{color:#e0b070;font-weight:600}
+.seg button small.swap{color:var(--brass)}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:46px;height:42px;border-radius:9px;border:1px solid var(--line);background:#120e0b;font-size:22px;font-weight:800}
 .stepper .n{flex:1;text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -405,6 +414,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (min-width:700px){ #bActs{grid-template-columns:repeat(8,1fr)} }
 @media (prefers-reduced-motion: reduce){ .bsfx{animation:fadein .3s forwards} }
 .seg button:disabled,.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.seg button.nomast:disabled{opacity:.6}
 
 /* Title extras: how-to-play and language */
 #title .btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px rgba(239,226,198,.3);padding:11px 20px;font-size:17.5px}
@@ -546,7 +556,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.26.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.28.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -565,7 +575,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
       <h2 id="yardTitle" data-t>The Shipyard</h2>
       <p class="lede" id="yardLede" data-t>Every choice trades something away. Weight slows you down, speed costs you armor, and a bigger crew takes a bigger share.</p>
     </div>
-    <div class="stats" id="stats"></div>
+    <div class="yardTop"><div class="shipPicBox" id="yardPic"></div><div class="stats" id="stats"></div></div>
     <div id="opts" style="display:flex;flex-direction:column;gap:12px"></div>
   </div></div>
   <div class="yardbar"><div class="in">
@@ -626,6 +636,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-ERQFARVU.js"></script>
+<script src="game-OH7KPJMF.js"></script>
 </body>
 </html>
