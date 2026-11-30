@@ -315,6 +315,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #modal .btns .btn.half{grid-column:span 1;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-top:10px;padding-bottom:10px}
 #modal .btns .btn{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
 #modal .btns .btn small{font-weight:400;font-size:15px;opacity:.85}
+#modal .btns .btn.sep{margin-top:10px} /* the harbour menu: a gap between the harbour master, the places of the haven and the way out */
 #modal .mcard{grid-column:span 2;background:var(--panel2);border:1px solid var(--line);border-left:4px solid #c9a45c;border-radius:10px;padding:8px 10px 10px;display:flex;flex-direction:column;gap:5px}
 #modal .mcard.towed{border-left-color:#8a8f98}
 #modal .mcard.all{border-left-color:var(--blood);margin-top:4px}
@@ -448,6 +449,10 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .bfoot{display:flex;gap:8px}
 .bfoot .btn{padding:11px 14px;font-size:17.5px}
 .bfoot #bGo{flex:1}
+#bAuto{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#bAuto small{font-size:12px;color:var(--muted);font-weight:600}
+#bAuto.on{border-color:#e0a842;background:#3a2a0a;color:#ffe9b0}
+@media (max-width:380px){ .bfoot .btn{padding:10px 9px;font-size:16px} }
 @media (max-width:380px){ .ord small{display:none} .ord{min-height:40px} #bLog{height:130px} }
 @media (min-width:700px){ #bActs{grid-template-columns:repeat(8,1fr)} }
 @media (prefers-reduced-motion: reduce){ .bsfx{animation:fadein .3s forwards} }
@@ -595,7 +600,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.30.2</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.32.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -610,6 +615,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="yard" class="screen" hidden>
   <div class="scroll"><div class="wrap">
+    <div id="yardHub" hidden></div>
     <div>
       <h2 id="yardTitle" data-t>The Shipyard</h2>
       <p class="lede" id="yardLede" data-t>Every choice trades something away. Weight slows you down, speed costs you armor, and a bigger crew takes a bigger share.</p>
@@ -636,7 +642,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <p data-t>Each round has <b>3 steps</b>. Give each of your ships up to 3 orders, in the order you want them carried out. In every step <b>whoever started the fight acts first</b>: you, when you raid or engage; the navy, when a patrol runs you down. Merchants always act last. The red tag above each enemy shows what it will do in each step.</p>
     <p data-t><b>Round shot</b> smashes hulls. <b>Chain shot</b> shreds sails so they can't flee. <b>Grapeshot</b> and <b>muskets</b> kill crew at medium or close range. Cannons must be <b>reloaded</b> after each shot.</p>
     <p data-t><b>Close in</b> to close range, then <b>Board</b> to capture a ship and all its gold. Sinking a merchant loses most of its gold. Beaten merchants may surrender to a black flag.</p>
-    <p data-t><b>▦ Grid</b>: the ships stand on squares. Tap one of your ships, then <b>Sail</b> and a gold square (2 squares per order, 1 with torn sails). Red squares are alongside: only there can you <b>board</b>. Grapeshot and muskets reach 3 squares, cannons 6, and the aim drops with every square.</p>
+    <p data-t><b>Auto-play</b>: pick <b>Kill &amp; sink</b>, <b>Kill &amp; capture</b> or <b>Board &amp; capture</b>, and your ships give their own orders round after round until you stop it.</p>
+    <p data-t><b>▦ Grid</b>: one order per ship each round, turn by turn. The ships stand on squares. Tap one of your ships, then <b>Sail</b> and a gold square (2 squares per order, 1 with torn sails). Red squares are alongside: only there can you <b>board</b>. Grapeshot and muskets reach 3 squares, cannons 6, and the aim drops with every square.</p>
   </div>
   <div class="bstage"><canvas id="bcv"></canvas><div id="bFx"></div></div>
   <div class="bpanel">
@@ -648,6 +655,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <div id="bLog" hidden></div>
     <div class="bfoot">
       <button type="button" class="btn ghost" id="bFlee" data-t>Break away</button>
+      <button type="button" class="btn ghost" id="bAuto"><span data-t>Auto-play</span></button>
       <button type="button" class="btn red" id="bGo" data-t>Fight this round</button>
     </div>
   </div>
@@ -677,6 +685,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-UUSZNG4A.js"></script>
+<script src="game-MJEILQEW.js"></script>
 </body>
 </html>
