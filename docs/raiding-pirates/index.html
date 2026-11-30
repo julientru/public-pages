@@ -49,8 +49,21 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #yard .lede{margin:0;color:var(--muted);line-height:1.4}
 .yardTop{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:0;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 #yardPic{border-radius:12px 12px 0 0;border-bottom:0}
-#yardPic .shipPic{max-height:clamp(84px,calc(100vh - 660px),170px)}
-@media (max-height:560px){ .yardTop{position:static} } /* a phone on its side: no room to pin the picture and the numbers */
+#yardPic .shipPic{max-height:min(clamp(100px,calc(100vh - 580px),200px),40vw)} /* the sky and sea run past both sides, so any height fills the width; narrow phones keep it low for the pinned numbers */
+/* On a phone the pinned picture and numbers took half the screen (two thirds on a small one), leaving a sliver to scroll the
+   choices in and hiding the one you tapped to: tighter numbers and a smaller picture there, and no pin at all on short screens. */
+@media (max-width:620px){
+  #yardPic .shipPic{max-height:clamp(70px,calc(100vh - 720px),150px)}
+  .yardTop .stats{padding:8px 12px;gap:3px 14px}
+  .yardTop .stats .arch{font-size:19px}
+  .yardTop .stat{gap:1px 6px}
+  .yardTop .stat b{font-size:11px}
+  .yardTop .stat span{font-size:13px}
+  .yardTop .bar{height:4px}
+}
+@media (max-height:700px){ .yardTop{position:static} } /* a small phone, or one on its side: no room to pin the picture and the numbers */
+/* whatever is pinned, a choice scrolled to (keyboard focus, a jump) lands below it, not under it */
+#yard .scroll{scroll-padding-top:var(--yardPin,0px)}
 .yardTop .stats{border-radius:0 0 12px 12px}
 .stats{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .stats .arch{grid-column:1/-1;font-family:var(--display);font-size:22px;color:var(--brass);line-height:1.1}
@@ -88,6 +101,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .hcard .lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
 .hpbar{width:120px;height:7px;border-radius:4px;background:#2e261d;overflow:hidden;margin:2px 0 5px}
 .hpbar i{display:block;height:100%;background:var(--good);transition:width .2s}
+@media (max-width:360px){ .hpbar{width:96px} } /* on a 320 px phone the left card and the Wanted pips overlapped */
 .hud-r #ctBtn{color:var(--brass);font-weight:700}
 .hud-r #ctBtn.done{border-color:var(--brass);animation:ctPulse 1.6s ease-in-out infinite}
 @keyframes ctPulse{50%{box-shadow:0 0 12px rgba(224,168,66,.7)}}
@@ -193,6 +207,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (max-height:700px){ #battle.coaching .bstage{min-height:150px} #bCoach{padding:4px 8px} #bCoach ol{display:none} #bCoach .why{color:var(--bone);font-size:13.5px} #bCoach .cx{padding:2px 9px} }
 #toast{position:fixed;z-index:11;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%);pointer-events:none;font-family:var(--display);font-size:26px;color:var(--brass);text-shadow:0 2px 0 #000,0 0 12px #000;text-align:center;width:max-content;max-width:calc(100% - 32px);transition:opacity .4s;opacity:0}
 #toast.show{opacity:1}
+/* a long message over the HUD on a small phone: a dark backing so it reads, a smaller size so it stays short */
+@media (max-width:440px){ #toast{font-size:20px;line-height:1.15;background:rgba(10,8,6,.72);border-radius:12px;padding:6px 12px} }
 #toast.bad{color:var(--blood)}
 #toast.over{z-index:80;font-size:23px;background:var(--panel);border:1px solid var(--brass);border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px #000a}
 /* Treasure maps (treasure.js): the HUD button, the loot-card piece, the captain's book, the digging scene */
@@ -374,7 +390,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #bRound{min-width:0}
 @media (max-width:440px){ /* small phones: the help chip becomes a "?" so the round title and who fires first stay on one line each */
   #bHelp{font-size:0;min-width:40px} #bHelp::before{content:'?';font-size:18px;font-weight:800}
-  #bRound .init{font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+  #bRound .init{font-size:12.5px;letter-spacing:.03em;line-height:1.1} /* wraps under itself rather than running under the chips */
   #bMode span,#bTips span{display:none} #bMode,#bTips{min-width:40px;padding:6px 9px} }
 .bchip{border:1px solid rgba(255,255,255,.25);background:rgba(10,8,6,.6);border-radius:999px;padding:6px 11px;font-size:14.5px;color:#fff}
 #bMode.on{background:#6b4a12;border-color:#e0a842;color:#ffe9b0}
@@ -415,9 +431,9 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .slot small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .x{position:absolute;right:6px;top:4px;font-style:normal;color:var(--muted);font-size:16px}
 .slot.cur{outline:2px solid #ff6a4d;outline-offset:1px}
-#bActs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#bActs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px} /* minmax: a long French order (Mousquets) wraps instead of pushing the 4th column off a small phone */
 .ord{border:1px solid var(--line);background:#120e0b;border-radius:9px;padding:7px 6px;display:flex;flex-direction:column;gap:2px;text-align:left;min-height:52px;touch-action:manipulation}
-.ord b{font-size:15px;line-height:1.1}
+.ord b{font-size:15px;line-height:1.1;overflow-wrap:anywhere}
 .ord small{font-size:12px;color:var(--muted);line-height:1.2}
 .ord:active{transform:translateY(1px)}
 .ord[disabled]{opacity:.35}
@@ -579,7 +595,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.30.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.30.2</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -661,6 +677,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-EQNBIF5F.js"></script>
+<script src="game-UUSZNG4A.js"></script>
 </body>
 </html>
