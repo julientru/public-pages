@@ -305,6 +305,16 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #modal .endCause{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
 #modal .story{text-align:left;line-height:1.45;font-size:17.5px;background:var(--panel2);border-left:3px solid var(--blood);border-radius:8px;padding:10px 14px}
 #modal .story p{margin:0 0 8px}#modal .story p:last-child{margin:0}
+/* the You lost screen: what comes with you to the next voyage (figureheads, relics from the sea monsters) */
+#modal .kept{text-align:left;background:var(--panel2);border:1px solid var(--brass);border-radius:10px;padding:10px 12px;margin-top:10px}
+#modal .kept h3{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:24px;color:var(--brass)}
+#modal .kept ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#modal .kept li{display:flex;gap:10px;align-items:center}
+#modal .kept li>div{display:flex;flex-direction:column;min-width:0}
+#modal .kept li b{font-size:16.5px}#modal .kept li b em{font-style:normal;color:var(--good);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+#modal .kept li small{color:var(--muted);font-size:13.5px;line-height:1.3}
+#modal .kept .kIco{width:40px;height:48px;flex:none;border-radius:7px;font-size:28px;line-height:48px;text-align:center;background:#120e0b}
+#modal .kept p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.35}#modal .kept .kNote{margin-top:8px;font-size:13.5px}
 @media (prefers-reduced-motion: reduce){ .tornFlag .cloth{animation:none} }
 #modal .lines{display:flex;flex-direction:column;gap:6px;font-size:16.5px;line-height:1.4}
 #modal .lines .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px;font-variant-numeric:tabular-nums}
@@ -601,7 +611,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.33.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.36.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -686,6 +696,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-RNHXTIBN.js"></script>
+<script src="game-VTCFMPXQ.js"></script>
 </body>
 </html>
