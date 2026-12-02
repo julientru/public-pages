@@ -106,8 +106,27 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .hud-r #ctBtn{color:var(--brass);font-weight:700}
 .hud-r #ctBtn.done{border-color:var(--brass);animation:ctPulse 1.6s ease-in-out infinite}
 @keyframes ctPulse{50%{box-shadow:0 0 12px rgba(224,168,66,.7)}}
-.hud-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-#windc{width:64px;height:64px;display:block}
+.hud-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none} /* the left panel gives way, never the Wanted pips */
+/* the wind compass sits inside the Wanted card (it used to be a card of its own above it, covering more of the sea) */
+.hwant{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px}
+.hwind{display:flex;flex-direction:column;align-items:center;flex:none;width:44px}
+#windc{width:38px;height:38px;display:block}
+#windw{font-size:10px;letter-spacing:.04em;line-height:1.1;white-space:nowrap;color:var(--bone)}
+/* a narrow phone: the compass shares the Wanted label's line, the pips run under both (no wider than the Wanted card alone) */
+@media (max-width:400px){ .hwant{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;row-gap:0;padding:4px 10px 6px} .hwl{display:contents}
+  .hwant .lbl{grid-row:1;grid-column:1} .hwind{grid-row:1;grid-column:2;flex-direction:row;width:auto;gap:4px} #windc{width:26px;height:26px} .hwant .pips{grid-row:2;grid-column:1/3} }
+/* the left panel folds away to a small chip (hull bar only) so more of the sea shows; remembered on this device */
+#hudCard{position:relative}
+#hudFold{pointer-events:auto;position:absolute;top:3px;right:3px;width:22px;height:20px;border:1px solid rgba(239,226,198,.18);background:rgba(239,226,198,.06);color:var(--bone);border-radius:6px;font-size:12px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+#hudFold::after{content:'';position:absolute;inset:-9px}
+.hud-l.fold #hudCard{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 9px}
+.hud-l.fold #hudFold{width:26px;height:24px;font-size:14px}
+.hud-l.fold #hudCard>:not(#hpBar):not(#hudFold){display:none}
+.hud-l.fold #hpBar{width:64px;margin:0}
+.hud-l.fold #hudFold{position:static}
+.hud-l.fold #goal,.hud-l.fold #admWarn,.hud-l.fold #combo{display:none}
+.hud-l.fold.adm #hudCard{border-color:#ff3b2a;animation:admPulse 1.6s ease-in-out infinite}
+.hud-l.fold.msg #hudFold{border-color:var(--brass);color:var(--brass)}
 .pips{display:flex;gap:3px;margin-top:3px}
 .pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--blood)}
 .pips i.on{background:var(--blood)}
@@ -159,6 +178,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .lootDrop{display:flex;gap:10px;align-items:center;border:2px solid var(--lc);border-radius:12px;padding:8px 10px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(0,0,0,.2));box-shadow:0 0 16px -2px var(--lc);animation:lootIn .7s ease-out both}
 .lootDrop.legendary{animation:lootIn .7s ease-out both,lootGlow 1.4s ease-in-out .7s infinite}
 .lootDrop .ldIcon{font-size:34px;line-height:1;flex:none}
+.lootDrop .ldIcon.art{width:84px;display:flex;align-items:center;justify-content:center;background:#0006;border-radius:9px;padding:4px}.lootDrop .ldArt{width:100%;height:30px;display:block}
 .lootDrop .ldTxt{display:flex;flex-direction:column;min-width:0}
 .lootDrop em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);font-weight:800}
 .lootDrop b{font-size:17px;color:var(--bone)}.lootDrop small{font-size:14px;color:var(--muted)}
@@ -576,9 +596,10 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <div id="hud" hidden>
   <div class="hud-l">
-  <div class="hcard">
+  <div class="hcard" id="hudCard">
+    <button id="hudFold" type="button" aria-expanded="true"><span aria-hidden="true">◂</span></button>
     <div class="lbl" data-t>Hull</div>
-    <div class="hpbar"><i id="hpFill"></i></div>
+    <div class="hpbar" id="hpBar"><i id="hpFill"></i></div>
     <div><span class="lbl" data-t>Hold</span> <span id="hudCargo">0 / 700</span></div>
     <div><span class="lbl" data-t>Banked</span> <span id="hudBank">0</span></div>
     <div class="lbl" data-t>Infamy</div>
@@ -590,8 +611,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div id="combo" hidden></div>
   </div>
   <div class="hud-r">
-    <div class="hcard" style="padding:4px"><canvas id="windc" width="128" height="128"></canvas></div>
-    <div class="hcard"><div class="lbl" data-t>Wanted</div><div class="pips" id="pips"></div></div>
+    <div class="hcard hwant"><div class="hwind"><canvas id="windc" width="96" height="96"></canvas><div id="windw" class="lbl"></div></div><div class="hwl"><div class="lbl" data-t>Wanted</div><div class="pips" id="pips"></div></div></div>
     <button id="worldBtn" type="button">🧭 <span data-t>World map</span></button>
     <button id="mute" type="button">Sound on</button>
     <button id="oceanBtn" type="button" hidden></button>
@@ -611,7 +631,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.37.0</div>
+  <div class="ver" style="position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;letter-spacing:.08em;color:var(--muted);opacity:.6;pointer-events:none">v2.39.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <button class="btn" id="btnResume" type="button" hidden></button>
@@ -696,6 +716,6 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-J3MJFRVU.js"></script>
+<script src="game-3UWLUKPV.js"></script>
 </body>
 </html>
