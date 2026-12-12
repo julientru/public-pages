@@ -4,8 +4,8 @@
    The page itself is asked from the internet first (a new version shows at once when there is one) and taken from the
    copy only when the internet can't be reached in a few seconds. The game file is named by its content, so the copy of
    a game file is never stale. Supabase and every other site are left alone. */
-const CACHE = 'plunder-2.63.1-game-TYOMUNCJ.js';
-const FILES = ['./', './index.html', './game-TYOMUNCJ.js'];
+const CACHE = 'plunder-2.64.0-game-VM6HYNH2.js';
+const FILES = ['./', './index.html', './game-VM6HYNH2.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
