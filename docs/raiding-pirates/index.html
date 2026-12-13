@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1a22">
+<!-- added to an iPhone Home Screen, the game opens full screen (Safari cannot do it in a tab: see fullscreen.js) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plunder or Sink">
 <title>Plunder or Sink</title>
 
 <style>
@@ -170,6 +175,20 @@ body.purseOn #battle .btop{padding-top:8px}
 body.purseOn #toast.over{top:calc(96px + var(--purseH))}
 body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #purse[hidden]{display:none}
+/* ⛶ full screen button (fullscreen.js): it moves itself to the purse strip, the sea HUD column, or floats top right (never on the title) */
+#fsBtn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(239,226,198,.2);background:rgba(10,8,6,.72);color:var(--bone);border-radius:8px;font-size:14px;font-weight:700;line-height:1;padding:5px 7px;min-height:30px;min-width:30px;white-space:nowrap;touch-action:manipulation}
+#fsBtn svg{flex:none;display:block}
+#fsBtn .fsWord[hidden]{display:none}
+#fsBtn.off{opacity:.5;filter:grayscale(1)}
+#fsBtn:hover:not(.off){border-color:var(--brass);color:var(--brass)}
+#fsBtn.fs-strip{position:fixed;z-index:67;top:calc(env(safe-area-inset-top,0px) + 2px);right:max(6px,env(safe-area-inset-right,0px));min-height:23px;height:23px;padding:2px 7px;font-size:13px;color:var(--brass);background:transparent;border-color:rgba(224,168,66,.35);border-radius:6px}
+#fsBtn.fs-strip svg{width:15px;height:15px}
+#fsBtn.fs-strip::after{content:'';position:absolute;inset:-6px -6px -4px}
+#fsBtn.fs-float{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));min-height:32px;border-radius:999px;padding:5px 9px}
+#fsBtn.fs-float{z-index:90;background:rgba(10,8,6,.62)}
+#fsTip{position:fixed;z-index:95;box-sizing:border-box;background:var(--panel2);border:1px solid var(--brass);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#fsTip b{color:var(--brass)} #fsTip p{margin:6px 0 0} #fsTip p.sm{color:var(--muted);font-size:13.5px}
+#fsTip button{margin-top:10px;border:1px solid var(--brass);background:transparent;color:var(--brass);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14.5px}
 .hud-l.fold #hpBar{width:64px;margin:0}
 .hud-l.fold #hudFold{position:static}
 .hud-l.fold #goal,.hud-l.fold #admWarn,.hud-l.fold #combo{display:none}
@@ -790,7 +809,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <div class="ver" aria-label="Version 2.65.0">v2.65.0</div>
+  <div class="ver" aria-label="Version 2.66.0">v2.66.0</div>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <p id="offlineNote" role="status" hidden></p>
@@ -878,6 +897,6 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-O5G3KJ5H.js"></script>
+<script src="game-QJGIZRMH.js"></script>
 </body>
 </html>
