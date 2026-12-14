@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Stats</title>
+<style>
+:root{color-scheme:dark;
+  --surface-0:#0b1418;--surface-1:#121d22;--line:#24343b;--grid:#1d2a30;
+  --text-primary:#efe8da;--text-secondary:#9fa9a6;--accent:#e0a842;--bad:#e06a5a;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font:15px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}
+h2{font-size:15px;font-weight:650;margin:0 0 10px;color:var(--text-primary)}
+.sub{color:var(--text-secondary);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--accent);color:#1b1206;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+input,select{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#login{max-width:360px;margin:12vh auto 0;display:flex;flex-direction:column;gap:14px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:22px}
+#login input{width:100%}
+#cf{min-height:65px}
+.err{color:var(--bad);min-height:1.2em;font-size:14px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header .grow{flex:1 1 220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .k{font-size:12.5px;color:var(--text-secondary)}
+.tile .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+.c1{background:var(--s1)}.c2{background:var(--s2)}.c3{background:var(--s3)}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.row .card{margin-bottom:0}.row{margin-bottom:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--text-secondary);margin:-4px 0 8px}
+svg text{fill:var(--text-secondary);font-size:11px}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12.5px;white-space:nowrap;display:none;z-index:2}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface-1)}
+td.n,th.n{text-align:right}
+.scroll{overflow:auto;max-height:620px}
+#modes,#ends,#vers,#ocean,#sess,#accts{overflow-x:auto}
+#pick{font-weight:650}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--text-secondary)}
+.note{font-size:13px;color:var(--text-secondary);margin:-6px 0 14px}
+</style>
+</head>
+<body>
+<main>
+  <form id="login" hidden autocomplete="off">
+    <h1>Stats</h1>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <div id="cf"></div>
+    <button id="go" type="submit" disabled>Sign in</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <section id="dash" hidden>
+    <header><h1>Players</h1><select id="pick" aria-label="Which games"></select><span class="sub grow" id="upd"></span>
+      <button class="ghost" id="refresh" type="button">Refresh</button><button class="ghost" id="out" type="button">Sign out</button></header>
+    <div class="note" id="since"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="card"><h2>People playing each day (last 30 days)</h2>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="daily"></div></div>
+    <div class="row">
+      <div class="card"><h2>When they play (sessions started and rounds saved, last 30 days, your time)</h2><div class="chart" id="hours"></div></div>
+      <div class="card"><h2>Day of the week (last 30 days)</h2><div class="chart" id="week"></div></div>
+    </div>
+    <div class="card"><h2>Games (last 30 days)</h2><div class="scroll" id="games"></div></div>
+    <div class="row">
+      <div class="card"><h2>Sessions (last 30 days)</h2><div id="sess"></div></div>
+      <div class="card"><h2>Accounts (all games)</h2><div id="accts"></div><h2 style="margin-top:16px">Versions in use (people, last 7 days)</h2><div id="vers"></div></div>
+    </div>
+    <div id="pir" hidden>
+      <div class="row">
+        <div class="card"><h2>Plunder or Sink voyages per mode</h2><div id="modes"></div></div>
+        <div class="card"><h2>How voyages ended</h2><div id="ends"></div></div>
+      </div>
+      <div class="row">
+        <div class="card"><h2>Richest voyages</h2><div class="scroll" id="top"></div></div>
+        <div class="card"><h2>True Ocean now</h2><div id="ocean"></div></div>
+      </div>
+    </div>
+    <div class="card"><h2>Players</h2>
+      <div class="tools"><input id="q" placeholder="Search a name" type="search">
+        <select id="fw"><option value="">Everyone</option><option value="acc">Accounts only</option><option value="guest">Signed-out devices only</option></select>
+        <span class="sub" id="count" style="align-self:center"></span></div>
+      <div class="scroll" id="players"></div></div>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
