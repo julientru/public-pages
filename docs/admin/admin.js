@@ -8,7 +8,7 @@
   const CONFIG = {
     url: 'https://evwcfqrhrfvaovboevto.supabase.co',
     key: 'sb_publishable_gfw0jfYXsgoG7uCF5edgMg_Wui6a95e',
-    turnstileSiteKey: '',
+    turnstileSiteKey: '0x4AAAAAAGudOFf4Qu3SPj06',
   };
   const URL0 = CONFIG.url.replace(/\/+$/, ''), KEY = CONFIG.key;
   // (tests set their own key in localStorage: the key is public, only the database's check counts)
