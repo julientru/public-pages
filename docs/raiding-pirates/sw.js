@@ -4,8 +4,8 @@
    The page itself is asked from the internet first (a new version shows at once when there is one) and taken from the
    copy only when the internet can't be reached in a few seconds. The game file is named by its content, so the copy of
    a game file is never stale. Supabase and every other site are left alone. */
-const CACHE = 'plunder-2.68.0-game-VHPHAMWP.js';
-const FILES = ['./', './index.html', './game-VHPHAMWP.js', './icon.svg', './icon-32.png', './apple-touch-icon.png', './manifest.webmanifest'];
+const CACHE = 'plunder-2.69.1-game-DWCWHZUG.js';
+const FILES = ['./', './index.html', './game-DWCWHZUG.js', './icon.svg', './icon-32.png', './apple-touch-icon.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,7 +19,8 @@ function netFirst(req, ms) {
   return new Promise(resolve => {
     let done = false; const fromCache = () => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'));
     const t = setTimeout(() => fromCache().then(r => { if (r && !done) { done = true; resolve(r); } }), ms);
-    fetch(req).then(res => {
+    // the page is checked with the website every time (no-cache), so a reload always brings the newest version (src/update.js)
+    (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }) : fetch(req)).then(res => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
       if (!done) { done = true; clearTimeout(t); resolve(res); }
     }).catch(() => { clearTimeout(t); fromCache().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
