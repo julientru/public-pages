@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1a22">
-<!-- added to an iPhone Home Screen, the game opens full screen (Safari cannot do it in a tab: see fullscreen.js) -->
+<!-- added to an iPhone Home Screen, the game opens full screen (Safari cannot do it in a tab: see fullscreen.ts) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- opaque black status bar: with "black-translucent" iPhones (iOS 26) left a band of plain colour at the bottom of the Home Screen game -->
@@ -27,10 +27,10 @@
 }
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--bone);font-family:var(--body);font-size:17.5px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-/* No double-tap or pinch zoom anywhere: fast taps on buy buttons stay taps (see nozoom.js). Canvases that set touch-action:none keep it. */
+/* No double-tap or pinch zoom anywhere: fast taps on buy buttons stay taps (see nozoom.ts). Canvases that set touch-action:none keep it. */
 *{touch-action:manipulation}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-/* No pull-to-refresh and no swipe-to-go-back from the page's own scrolling: an overscroll never leaves the game (see backguard.js). */
+/* No pull-to-refresh and no swipe-to-go-back from the page's own scrolling: an overscroll never leaves the game (see backguard.ts). */
 html,body{overscroll-behavior:none}
 button{font-family:var(--body);color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
@@ -106,7 +106,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .seg button small.con,.pcBox small.con{color:#e8a08a}
 .seg.pc button.on small.pro{color:#b6e6a0}
 .pcBox{display:flex;flex-direction:column;gap:2px}
-/* Simple / Advanced setup (game.js yardSimple): the switch under the picture; Simple hides the descriptions, the pros and cons and
+/* Simple / Advanced setup (game.ts yardSimple): the switch under the picture; Simple hides the descriptions, the pros and cons and
    the wind-by-wind speeds, and shows each choice's one-line benefit and the ready-made ships instead */
 .yardMode{display:flex;gap:0;background:var(--panel);border:1px solid var(--line);border-top:0;border-bottom:0;padding:8px 12px 0}
 .yardMode button{flex:1;min-height:36px;background:#120e0b;border:1px solid var(--line);font-size:15px;font-weight:800;color:var(--muted)}
@@ -155,7 +155,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #windc{width:38px;height:38px;display:block}
 #windw{font-size:10px;letter-spacing:.04em;line-height:1.1;white-space:nowrap;color:var(--bone)}
 /* a narrow phone: the compass shares the Wanted label's line, the pips run under both (no wider than the Wanted card alone) */
-/* #hud.tight / #hud.stack are set by game.js hudFit when the left panel and the Wanted card would touch (any width, any language) */
+/* #hud.tight / #hud.stack are set by game.ts hudFit when the left panel and the Wanted card would touch (any width, any language) */
 #hud.tight .hwant{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;row-gap:0;padding:4px 10px 6px} #hud.tight .hwl{display:contents}
 #hud.tight .hwant .lbl{grid-row:1;grid-column:1} #hud.tight .hwind{grid-row:1;grid-column:2;flex-direction:row;width:auto;gap:4px} #hud.tight #windc{width:26px;height:26px} #hud.tight .hwant .pips{grid-row:2;grid-column:1/3}
 #hud.tight .hwant #calmLine{grid-row:3;grid-column:1/3;white-space:normal;width:0;min-width:100%} /* the calm line wraps under the pips, never widens the card */
@@ -171,7 +171,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .hud-l.fold #hudPurse{display:block;font-weight:800;font-size:13px;color:var(--brass);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hud-l.fold #hudPurse b{margin-left:3px}
 #hud.tight .hud-l.fold #hudCard{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;padding:4px 7px 4px 5px}#hud.tight .hud-l.fold #hudFold{grid-row:1/3}#hud.tight .hud-l.fold #hpBar{width:58px;align-self:end}#hud.tight .hud-l.fold #hudPurse{font-size:12px;line-height:14px}
-/* the purse (purse.js): the chest's doubloons pinned at the top of every screen that hides the sea HUD */
+/* the purse (purse.ts): the chest's doubloons pinned at the top of every screen that hides the sea HUD */
 #purse{position:fixed;z-index:66;left:0;right:0;top:0;height:var(--purseH);padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:center;pointer-events:none;background:#0b0806;border-bottom:1px solid rgba(224,168,66,.35)}
 #purse>div{display:flex;align-items:center;gap:5px;font-size:14.5px;line-height:20px;color:var(--brass);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 :root{--purseH:calc(28px + env(safe-area-inset-top,0px))}
@@ -182,10 +182,11 @@ body.purseOn #battle .btop{padding-top:8px}
 body.purseOn #toast.over{top:calc(96px + var(--purseH))}
 body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #purse[hidden]{display:none}
-/* ⛶ full screen button (fullscreen.js): it moves itself to the purse strip, the sea HUD column, the title's top right, or floats top right */
+/* ⛶ full screen button (fullscreen.ts): it moves itself to the purse strip, the sea HUD column, the title's top right, or floats top right */
 #fsBtn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(239,226,198,.2);background:rgba(10,8,6,.72);color:var(--bone);border-radius:8px;font-size:14px;font-weight:700;line-height:1;padding:5px 7px;min-height:30px;min-width:30px;white-space:nowrap;touch-action:manipulation}
 #fsBtn svg{flex:none;display:block}
 #fsBtn .fsWord[hidden]{display:none}
+#fsBtn[hidden]{display:none!important}
 #fsBtn.off{opacity:.5;filter:grayscale(1)}
 #fsBtn:hover:not(.off){border-color:var(--brass);color:var(--brass)}
 #fsBtn.fs-strip{position:fixed;z-index:67;top:calc(env(safe-area-inset-top,0px) + 2px);right:max(6px,env(safe-area-inset-right,0px));min-height:23px;height:23px;padding:2px 7px;font-size:13px;color:var(--brass);background:transparent;border-color:rgba(224,168,66,.35);border-radius:6px}
@@ -210,7 +211,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 .pips{display:flex;gap:3px;margin-top:3px}
 .pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--blood)}
 .pips i.on{background:var(--blood)}
-.pips i.fading{opacity:var(--f,1);animation:pipBlink var(--bk,.6s) ease-in-out infinite alternate} /* lying low: the dot about to go blinks and fades (calm.js) */
+.pips i.fading{opacity:var(--f,1);animation:pipBlink var(--bk,.6s) ease-in-out infinite alternate} /* lying low: the dot about to go blinks and fades (calm.ts) */
 @keyframes pipBlink{to{background:transparent;border-color:transparent}}
 /* wanted 0..10: ten small dots, a notch before the patrols' line (4) and the admiral's (7), and the level as a number */
 .pips{align-items:center;gap:2px;flex-wrap:nowrap}.pips i{width:8px;height:8px;flex:none}.pips i.mark{margin-right:3px}
@@ -233,7 +234,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #btnDock{background:var(--good);color:#10200a}
 @keyframes pulse{50%{box-shadow:0 4px 0 rgba(0,0,0,.5),0 0 0 9px rgba(208,68,47,.35)}}
 #hint{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));pointer-events:none;background:rgba(10,8,6,.7);border-radius:999px;padding:7px 14px;font-size:15px;color:var(--bone);max-width:calc(100% - 140px);text-align:center;transition:opacity .6s}
-/* ❓ What to do next (advisor.js): the button at sea, in a harbour and in battle, its panel, and the solo bubble and box */
+/* ❓ What to do next (advisor.ts): the button at sea, in a harbour and in battle, its panel, and the solo bubble and box */
 #advBtn{pointer-events:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--brass);background:rgba(10,8,6,.78);color:var(--brass);border-radius:999px;font-size:14px;font-weight:700;padding:3px 10px 3px 3px}
 #advBtn b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brass);color:#1a1208;font-size:16px;font-weight:800}
 #advice{position:fixed;inset:0;z-index:50;background:rgba(3,8,10,.72);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
@@ -275,7 +276,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 .advInline .anHead>b:last-child{font-size:16px}
 .advInline small{font-size:14px;line-height:1.35;color:var(--bone)}
 .advGlow{animation:coachGlow 1s ease-in-out infinite;position:relative;z-index:1}
-/* Glory and juice (glory.js, juice.js): the next goal, the infamy bar, the combo clock, flying coins and big banners */
+/* Glory and juice (glory.ts, juice.ts): the next goal, the infamy bar, the combo clock, flying coins and big banners */
 .hud-l{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;max-width:min(250px,calc(100vw - 128px))}
 .rkbar{height:5px;margin:2px 0 4px}.rkbar i{background:linear-gradient(90deg,#b8862e,#ffd36b)}
 #goal{pointer-events:auto;display:block;text-align:left;border:1px solid rgba(224,168,66,.55);background:rgba(10,8,6,.78);color:var(--bone);border-radius:10px;padding:5px 9px;font-size:13.5px;line-height:1.3;max-width:100%}
@@ -326,7 +327,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #book .badges .bp{display:block;height:5px;border-radius:3px;background:#2e261d;overflow:hidden;margin:4px 0 1px}#book .badges .bp u{display:block;height:100%;background:var(--brass)}
 #book .badges .bLock{flex:none;font-size:16px;color:var(--good)}
 #book .glory .gNote{color:var(--muted);font-size:14px;margin:10px 0 0}
-/* Captain's tips for a new captain (learn.js): at sea, bottom left, clear of the action buttons; taps go through to the sea */
+/* Captain's tips for a new captain (learn.ts): at sea, bottom left, clear of the action buttons; taps go through to the sea */
 #coach{position:fixed;z-index:9;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100% - 134px - env(safe-area-inset-right,0px)));pointer-events:none;background:rgba(10,8,6,.84);border:1px solid var(--brass);border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.3;color:var(--bone);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #coach .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 #coach .ch b{color:var(--brass);font-size:15px}
@@ -357,7 +358,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 @media (max-width:440px){ #toast{font-size:20px;line-height:1.15;background:rgba(10,8,6,.72);border-radius:12px;padding:6px 12px} }
 #toast.bad{color:var(--blood)}
 #toast.over{z-index:80;font-size:23px;background:var(--panel);border:1px solid var(--brass);border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px #000a}
-/* Treasure maps (treasure.js): the HUD button, the loot-card piece, the captain's book, the digging scene */
+/* Treasure maps (treasure.ts): the HUD button, the loot-card piece, the captain's book, the digging scene */
 #worldBtn{color:var(--brass);font-weight:700}
 #mapsBtn{pointer-events:auto;border:1px solid rgba(224,168,66,.45);background:rgba(10,8,6,.72);border-radius:8px;font-size:14px;padding:5px 8px;color:var(--brass)}
 #mapsBtn.ready{animation:mapGlow 1.6s ease-in-out infinite}
@@ -440,7 +441,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #modal .box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:86%;overflow-y:auto}
 #modal h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0;line-height:1;color:var(--brass);text-wrap:balance}
 #modal h2.bad{color:var(--blood)}
-/* the "You lost" screen (ending.js): torn flag, big title, what happened */
+/* the "You lost" screen (ending.ts): torn flag, big title, what happened */
 #modal .box.lost{text-align:center;border-color:#5a2a20}
 #modal .box.lost h2{font-size:clamp(48px,14vw,64px);text-shadow:0 3px 0 #000}
 #modal .box.lost .lines{text-align:left}
@@ -563,10 +564,10 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 #cut .speed{position:absolute;inset:-30%;pointer-events:none;opacity:0;transition:opacity .25s;
   background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 4deg,rgba(255,236,200,.22) 4deg 4.6deg);
   -webkit-mask:radial-gradient(circle at center,transparent 28%,#000 60%);mask:radial-gradient(circle at center,transparent 28%,#000 60%);animation:spin 3s linear infinite}
-#cut .speed.img{background-size:cover;background-position:center;background-repeat:no-repeat;-webkit-mask:none;mask:none;will-change:transform} /* the picture from runner.js speedLines() */
+#cut .speed.img{background-size:cover;background-position:center;background-repeat:no-repeat;-webkit-mask:none;mask:none;will-change:transform} /* the picture from runner.ts speedLines() */
 #cut .speed.on{opacity:1}
 #cut .speed:not(.on){animation-play-state:paused} /* no spinning layer while it is invisible */
-/* with WebGL the grade, dot screen, grain, red wash and impact frames are drawn in the 3D view's last shader pass (runner.js):
+/* with WebGL the grade, dot screen, grain, red wash and impact frames are drawn in the 3D view's last shader pass (runner.ts):
    CSS filters and blend layers over a WebGL canvas make Firefox stutter */
 #cut.gl #cutStage canvas{filter:none!important}
 #cut.gl .tone,#cut.gl #grain,#cut.gl #redwash{display:none}
@@ -620,7 +621,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 .ord.on{border-color:#f0c350;background:#3a2a0a;box-shadow:0 0 0 2px rgba(240,195,80,.35) inset}
 #bTarget .pick{color:#ffe08a}
 .bstage{position:relative;flex:1;min-height:200px;overflow:hidden}
-#bcv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation} /* battle.js sets its height: the tallest the stage has been, cut off by the stage */
+#bcv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:manipulation} /* battle.ts sets its height: the tallest the stage has been, cut off by the stage */
 #bFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bsfx{position:absolute;font-family:var(--display);font-size:clamp(34px,11vw,72px);line-height:.9;color:#fff;-webkit-text-stroke:2.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;white-space:nowrap;animation:sfxpop 1.05s ease-out forwards}
 .bsfx.red{color:#e8201a}
@@ -714,29 +715,29 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 </head>
 <body>
 
-<!-- covers the page from the first paint until the title screen is final (the boat comes from the boot script; scores.js bootDone removes it) -->
+<!-- covers the page from the first paint until the title screen is final (the boat comes from the boot script; scores.ts bootDone removes it) -->
 <div id="boot" aria-busy="true"></div>
-<script>(()=>{var J=`
+<script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var i=class extends Error{constructor(...e){super(...e),r(this,`name`,`GameBug`)}};function a(e,t){if(e==null)throw new i(t);return e}var o=`
 .boatLoad{animation:boatIn .3s .2s both;display:inline-flex;align-items:center;justify-content:center;gap:12px;color:var(--muted,#a8977a);font-size:15.5px;line-height:1.35;max-width:100%;vertical-align:middle}
 .boatLoad.col{flex-direction:column;gap:6px;text-align:center}
 .boatLoad svg{width:84px;height:84px;flex:none;display:block;filter:drop-shadow(0 3px 6px #0009)}
 .boatLoad.small svg{width:50px;height:50px}
 @keyframes boatIn{from{opacity:0}to{opacity:1}}
 .boatLoad .txt{min-width:0;overflow-wrap:anywhere}
-`,X=t=>`<svg class="boatSvg" data-o="${G}" viewBox="-4 -4 108 108" aria-hidden="true" focusable="false">
+`,s=e=>`<svg class="boatSvg" data-o="${f}" viewBox="-4 -4 108 108" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="bk${t}" cx="62%" cy="28%" r="80%"><stop offset="0" stop-color="#2d6470"/><stop offset=".55" stop-color="#143a44"/><stop offset="1" stop-color="#081d23"/></radialGradient>
-    <radialGradient id="bn${t}" cx="72" cy="24" r="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6e7c1" stop-opacity=".55"/><stop offset=".3" stop-color="#f6e7c1" stop-opacity=".12"/><stop offset="1" stop-color="#f6e7c1" stop-opacity="0"/></radialGradient>
-    <linearGradient id="bh${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6438"/><stop offset=".45" stop-color="#5c3720"/><stop offset="1" stop-color="#25150b"/></linearGradient>
-    <linearGradient id="bs${t}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9b28a"/><stop offset=".6" stop-color="#efe2c6"/><stop offset="1" stop-color="#fbf4e2"/></linearGradient>
-    <linearGradient id="bw${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a90a2"/><stop offset=".35" stop-color="#1d5d6c"/><stop offset="1" stop-color="#0a2a33"/></linearGradient>
-    <linearGradient id="bd${t}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86a34"/><stop offset=".5" stop-color="#6b3f1f"/><stop offset="1" stop-color="#3d220f"/></linearGradient>
-    <radialGradient id="bb${t}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".5" stop-color="#e0a842"/><stop offset="1" stop-color="#7a5418"/></radialGradient>
-    <clipPath id="bc${t}"><circle cx="50" cy="50" r="40.5"/></clipPath>
+    <radialGradient id="bk${e}" cx="62%" cy="28%" r="80%"><stop offset="0" stop-color="#2d6470"/><stop offset=".55" stop-color="#143a44"/><stop offset="1" stop-color="#081d23"/></radialGradient>
+    <radialGradient id="bn${e}" cx="72" cy="24" r="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6e7c1" stop-opacity=".55"/><stop offset=".3" stop-color="#f6e7c1" stop-opacity=".12"/><stop offset="1" stop-color="#f6e7c1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bh${e}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6438"/><stop offset=".45" stop-color="#5c3720"/><stop offset="1" stop-color="#25150b"/></linearGradient>
+    <linearGradient id="bs${e}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9b28a"/><stop offset=".6" stop-color="#efe2c6"/><stop offset="1" stop-color="#fbf4e2"/></linearGradient>
+    <linearGradient id="bw${e}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a90a2"/><stop offset=".35" stop-color="#1d5d6c"/><stop offset="1" stop-color="#0a2a33"/></linearGradient>
+    <linearGradient id="bd${e}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86a34"/><stop offset=".5" stop-color="#6b3f1f"/><stop offset="1" stop-color="#3d220f"/></linearGradient>
+    <radialGradient id="bb${e}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".5" stop-color="#e0a842"/><stop offset="1" stop-color="#7a5418"/></radialGradient>
+    <clipPath id="bc${e}"><circle cx="50" cy="50" r="40.5"/></clipPath>
   </defs>
-  <g clip-path="url(#bc${t})">
-    <rect x="0" y="0" width="100" height="100" fill="url(#bk${t})"/>
-    <circle cx="72" cy="24" r="14" fill="url(#bn${t})"/><circle cx="72" cy="24" r="3.6" fill="#f6e7c1" opacity=".85"/>
+  <g clip-path="url(#bc${e})">
+    <rect x="0" y="0" width="100" height="100" fill="url(#bk${e})"/>
+    <circle cx="72" cy="24" r="14" fill="url(#bn${e})"/><circle cx="72" cy="24" r="3.6" fill="#f6e7c1" opacity=".85"/>
     <g class="streaks" stroke="#efe2c6" stroke-linecap="round" stroke-width=".7" fill="none"><path/><path/><path/><path/></g>
     <path class="w0" fill="#0f3540"/>
     <path class="w1" fill="#16485a"/>
@@ -747,17 +748,17 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
       </g>
       <path d="M30 47V25M46 53V12.5M62 52V21" stroke="#3b2414" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M71 50.5L91 42.4" stroke="#3b2414" stroke-width="1.4" stroke-linecap="round"/>
-      <path class="lat" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
-      <path class="jib" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
-      <path class="mt" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
-      <path class="mc" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
-      <path class="ft" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
-      <path class="fc" fill="url(#bs${t})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="lat" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="jib" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="mt" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="mc" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="ft" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
+      <path class="fc" fill="url(#bs${e})" stroke="#8c7a5a" stroke-width=".4"/>
       <g stroke="#2a170c" stroke-width="1.1" stroke-linecap="round"><path d="M39 16.5H53M37.5 29.5H54.5M57 24.5H67M56.5 35.5H67.5M25 37L35.5 22"/></g>
       <path class="pen" fill="#b23a2a"/>
       <path class="flag" fill="#121010" stroke="#000" stroke-width=".3"/>
       <g class="roger" fill="#efe2c6" stroke="#efe2c6"><circle r="1.25" stroke="none"/><rect x="-.75" y=".7" width="1.5" height=".8" rx=".2" stroke="none"/><path d="M-2 -.6L2 2.6M2 -.6L-2 2.6" stroke-width=".45" stroke-linecap="round" fill="none"/><g fill="#121010" stroke="none"><circle cx="-.45" cy="-.1" r=".3"/><circle cx=".45" cy="-.1" r=".3"/></g></g>
-      <path d="M20.5 46.5H31L32 50Q50 54.5 70 50.5L77.5 48.4L73 53Q69 66 55 67.5H36Q26 66.5 23.5 58Z" fill="url(#bh${t})" stroke="#1c0f07" stroke-width=".7" stroke-linejoin="round"/>
+      <path d="M20.5 46.5H31L32 50Q50 54.5 70 50.5L77.5 48.4L73 53Q69 66 55 67.5H36Q26 66.5 23.5 58Z" fill="url(#bh${e})" stroke="#1c0f07" stroke-width=".7" stroke-linejoin="round"/>
       <path d="M32 50Q50 54.5 70 50.5" stroke="#c08a52" stroke-width=".6" fill="none"/>
       <path d="M23.4 54.6Q50 59.8 72.4 54" stroke="#d9a144" stroke-width=".9" fill="none"/>
       <path d="M25.5 60.6Q50 64.4 70 59.4M27.5 64Q50 67 66 63" stroke="#140a04" stroke-width=".55" fill="none" opacity=".6"/>
@@ -767,19 +768,19 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
     </g>
     <path class="wake" fill="none" stroke="#d9efee" stroke-width=".7" stroke-linecap="round" stroke-dasharray="3 2.5" opacity=".55"/>
     <g class="spray" fill="#e4f3f2"><circle r=".8"/><circle r=".6"/><circle r=".7"/><circle r=".5"/></g>
-    <path class="w2" fill="url(#bw${t})"/>
+    <path class="w2" fill="url(#bw${e})"/>
     <path class="foam" fill="none" stroke="#cfe6e4" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
     <circle cx="50" cy="50" r="40.5" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="3"/>
   </g>
   <g class="wheel">
-    <g stroke="url(#bd${t})" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(r=>{let s=r*Math.PI/4,i=Math.cos(s),e=Math.sin(s);return`<path d="M${(50+44*i).toFixed(2)} ${(50+44*e).toFixed(2)}L${(50+49.5*i).toFixed(2)} ${(50+49.5*e).toFixed(2)}"/>`}).join("")}</g>
-    <g fill="url(#bd${t})" stroke="#2a170c" stroke-width=".5">${[0,1,2,3,4,5,6,7].map(r=>{let s=r*Math.PI/4;return`<circle cx="${(50+50.5*Math.cos(s)).toFixed(2)}" cy="${(50+50.5*Math.sin(s)).toFixed(2)}" r="2.4"/>`}).join("")}</g>
+    <g stroke="url(#bd${e})" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(e=>{let t=e*Math.PI/4,n=Math.cos(t),r=Math.sin(t);return`<path d="M${(50+44*n).toFixed(2)} ${(50+44*r).toFixed(2)}L${(50+49.5*n).toFixed(2)} ${(50+49.5*r).toFixed(2)}"/>`}).join(``)}</g>
+    <g fill="url(#bd${e})" stroke="#2a170c" stroke-width=".5">${[0,1,2,3,4,5,6,7].map(e=>{let t=e*Math.PI/4;return`<circle cx="${(50+50.5*Math.cos(t)).toFixed(2)}" cy="${(50+50.5*Math.sin(t)).toFixed(2)}" r="2.4"/>`}).join(``)}</g>
     <circle cx="50" cy="50" r="43.3" fill="none" stroke="#2a170c" stroke-width="5.6"/>
-    <circle cx="50" cy="50" r="43.3" fill="none" stroke="url(#bd${t})" stroke-width="4.4"/>
+    <circle cx="50" cy="50" r="43.3" fill="none" stroke="url(#bd${e})" stroke-width="4.4"/>
     <circle cx="50" cy="50" r="43.3" fill="none" stroke="#e0a842" stroke-width=".6" opacity=".9"/>
-    <g fill="url(#bb${t})">${[0,1,2,3,4,5,6,7].map(r=>{let s=(r+.5)*Math.PI/4;return`<circle cx="${(50+43.3*Math.cos(s)).toFixed(2)}" cy="${(50+43.3*Math.sin(s)).toFixed(2)}" r="1.1"/>`}).join("")}</g>
+    <g fill="url(#bb${e})">${[0,1,2,3,4,5,6,7].map(e=>{let t=(e+.5)*Math.PI/4;return`<circle cx="${(50+43.3*Math.cos(t)).toFixed(2)}" cy="${(50+43.3*Math.sin(t)).toFixed(2)}" r="1.1"/>`}).join(``)}</g>
   </g>
-</svg>`,Z=!1,A=!1,v=0,Y=0,G="b"+Math.random().toString(36).slice(2,7),C=new WeakMap,_=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch{return!1}};function tt(){if(Z||(Z=!0,document.getElementById("boatCss")))return;let t=document.createElement("style");t.id="boatCss",t.textContent=J,document.head.appendChild(t)}function W(t,r={}){tt(),ot();let s="boatLoad"+(r.small?" small":"")+(r.col?" col":""),i=r.progress!=null?` data-p="${Math.max(0,Math.min(1,+r.progress||0))}"`:"",e=t?`<span class="txt">${et(t)}</span>`:"";return`<span class="${s}" role="status" aria-live="polite"${i}>${X(G+ ++Y)}${e}</span>`}var et=t=>String(t).replace(/[&<>"]/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[r]);function ot(){A||(A=!0,v=performance.now(),requestAnimationFrame(O))}function O(t){let r=document.querySelectorAll(`svg.boatSvg[data-o="${G}"]`);if(!r.length){A=!1;return}let s=Math.min(.1,(t-v)/1e3);v=t;let i=_()?.35:1;for(let e of r)rt(e,t,s*i,i<1);requestAnimationFrame(O)}var o=t=>Math.round(t*10)/10;function w(t,r,s,i,e){let p="";for(let d=4;d<=96;d+=4)p+=(d===4?"M":"L")+d+" "+o(t+r*Math.sin(s*d+i)+.4*r*Math.sin(2.3*s*d+i*1.7));return e?p:p+"L96 100L4 100Z"}var b=(t,r,s,i,e)=>{let p=(s+i)/2;return`M${t} ${s}H${r}Q${o(r+e)} ${p} ${o(r+e*.35)} ${i}Q${o((t+r)/2+e*.4)} ${o(i+e*.3)} ${o(t+e*.35)} ${i}Q${o(t+e*.7)} ${p} ${t} ${s}Z`};function rt(t,r,s,i){let e=C.get(t);e||(e={t0:r,ph:Math.random()*6,wph:Math.random()*6,sk:0,rot:Math.random()*45},C.set(t,e));let p=t.parentNode,d=p&&p.dataset&&p.dataset.p!=null?+p.dataset.p:0,l=Math.max(1-Math.exp(-(r-e.t0)/3500),d);e.ph+=s*(2.4+4.2*l),e.wph+=s*(1.4+2.4*l),e.rot+=s*(30+110*l);let u=a=>t.querySelector(a),h=(a,c)=>{let n=u(a);n&&n.setAttribute("d",c)};u(".wheel").setAttribute("transform",`rotate(${o(e.rot%360)} 50 50)`);let g=1.7+.8*l,y=.11;h(".w0",w(60,1.2,.17,e.wph*.6+2)),h(".w1",w(64,1.5,.14,e.wph*.8+1)),h(".w2",w(68,g,y,e.wph)),h(".foam",w(67.6,g,y,e.wph,!0));let x=a=>68+g*Math.sin(y*a+e.wph)+.4*g*Math.sin(2.3*y*a+e.wph*1.7),Q=x(72),S=x(28),N=(Q+S)/2-68,U=Math.atan2(Q-S,44)*180/Math.PI*.9;u(".ship").setAttribute("transform",`translate(0 ${o(N+.8)}) rotate(${o(U)} 50 62)`);let f=1.6+4*l+(.5+.5*l)*Math.sin(e.ph*1.3);h(".mt",b(39.5,52.5,16.5,27.5,f*.8)),h(".mc",b(37.8,54.2,29.5,43,f)),h(".ft",b(57.5,66.5,24.5,33.4,f*.7)),h(".fc",b(57,67,35.5,46,f*.9)),h(".jib",`M62.6 24L87 43Q${o(76+f*.6)} ${o(42-f*.4)} 67.5 47.5Q${o(64+f*.5)} 35 62.6 24Z`),h(".lat",`M25.4 36.6L35.2 22.6Q${o(35+f*.7)} 34 ${o(31.5+f*.2)} 45Q${o(27.5+f*.4)} 41 25.4 36.6Z`);let j=10+5*l,z=.6+1.1*l,D=.55+.25*l,K=2*(1-l),F=[],I=[],q=a=>12.5+z*a*Math.sin(D*a*12-e.ph*2.2)+K*a*a;for(let a=0;a<=10;a++){let c=a/10,n=45.4-c*j,k=q(c),L=6-1.6*c;F.push(o(n)+" "+o(k)),I.unshift(o(n)+" "+o(k+L))}h(".flag","M"+F.join("L")+"L"+I.join("L")+"Z");let H=.42;u(".roger").setAttribute("transform",`translate(${o(45.4-H*j)} ${o(q(H)+2.6)}) scale(.95)`);let T=7+5*l,P=[],E=[];for(let a=0;a<=6;a++){let c=a/6,n=61.4-c*T,k=21+(.5+.9*l)*c*Math.sin(c*7-e.ph*2.6)+1.6*(1-l)*c*c,L=1.6*(1-c)+.15;P.push(o(n)+" "+o(k)),E.unshift(o(n)+" "+o(k+L))}h(".pen","M"+P.join("L")+"L"+E.join("L")+"Z");let $=u(".wake");$&&($.setAttribute("d",`M24 ${o(x(24)-.3)}Q16 ${o(x(16)+.8)} 4 ${o(x(6)+.2)}`),$.setAttribute("stroke-dashoffset",o(-(e.wph*6)%11)),$.setAttribute("opacity",o(.25+.45*l)));let M=u(".spray");M&&(M.setAttribute("opacity",i?0:o(Math.max(0,l-.2))),[...M.children].forEach((a,c)=>{let n=(e.ph*.5+c*.25)%1;a.setAttribute("cx",o(73+n*(5+c))),a.setAttribute("cy",o(x(74)-1-Math.sin(n*Math.PI)*(3+c*.6)))}));let m=u(".streaks");m&&(m.setAttribute("opacity",i?0:o(Math.max(0,l-.25)*.7)),e.sk+=s*(40+70*l),[...m.children].forEach((a,c)=>{let n=100-(e.sk+c*29)%116,k=14+c*9+c%2*3;a.setAttribute("d",`M${o(n)} ${k}h${o(5+6*l)}`)}))}var B={en:"Raising the anchor\u2026",fr:"On l\xE8ve l\u2019ancre\u2026",yue:"\u6E96\u5099\u8D77\u9328\u2026"},R="en";try{let t=localStorage.getItem("plunder-lang");B[t]&&(R=t)}catch{}var V=document.getElementById("boot");V&&(V.innerHTML=W(B[R],{col:!0}));try{"serviceWorker"in navigator&&(location.protocol==="https:"||/[?&]sw=1\b/.test(location.search))&&addEventListener("load",()=>{document.querySelector('script[src^="game-"]')&&navigator.serviceWorker.register("sw.js").catch(()=>{})})}catch{}})();</script>
+</svg>`,c=!1,l=!1,u=0,d=0,f=`b`+Math.random().toString(36).slice(2,7),p=new WeakMap,m=()=>{try{return matchMedia(`(prefers-reduced-motion: reduce)`).matches}catch{return!1}};function h(){if(c||(c=!0,document.getElementById(`boatCss`)))return;let e=document.createElement(`style`);e.id=`boatCss`,e.textContent=o,document.head.appendChild(e)}var g={"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`},_=e=>String(e).replace(/[&<>"]/g,e=>g[e]??e);function v(){l||(l=!0,u=performance.now(),requestAnimationFrame(y))}function y(e){let t=document.querySelectorAll(`svg.boatSvg[data-o="${f}"]`);if(!t.length){l=!1;return}let n=Math.min(.1,(e-u)/1e3);u=e;let r=m()?.35:1;for(let i of t)C(i,e,n*r,r<1);requestAnimationFrame(y)}var b=e=>Math.round(e*10)/10;function x(e,t,n,r,i){let a=``;for(let i=4;i<=96;i+=4)a+=(i===4?`M`:`L`)+i+` `+b(e+t*Math.sin(n*i+r)+.4*t*Math.sin(2.3*n*i+r*1.7));return i?a:a+`L96 100L4 100Z`}var S=(e,t,n,r,i)=>{let a=(n+r)/2;return`M${e} ${n}H${t}Q${b(t+i)} ${a} ${b(t+i*.35)} ${r}Q${b((e+t)/2+i*.4)} ${b(r+i*.3)} ${b(e+i*.35)} ${r}Q${b(e+i*.7)} ${a} ${e} ${n}Z`};function C(e,t,n,r){let i=p.get(e);i||(i={t0:t,ph:Math.random()*6,wph:Math.random()*6,sk:0,rot:Math.random()*45},p.set(e,i));let o=e.parentNode,s=o&&o.dataset&&o.dataset.p!=null?+o.dataset.p:0,c=Math.max(1-Math.exp(-(t-i.t0)/3500),s);i.ph+=n*(2.4+4.2*c),i.wph+=n*(1.4+2.4*c),i.rot+=n*(30+110*c);let l=t=>a(e.querySelector(t),`the boat picture has no ${t}`),u=(e,t)=>{let n=l(e);n&&n.setAttribute(`d`,t)};l(`.wheel`).setAttribute(`transform`,`rotate(${b(i.rot%360)} 50 50)`);let d=1.7+.8*c,f=.11;u(`.w0`,x(60,1.2,.17,i.wph*.6+2)),u(`.w1`,x(64,1.5,.14,i.wph*.8+1)),u(`.w2`,x(68,d,f,i.wph)),u(`.foam`,x(67.6,d,f,i.wph,!0));let m=e=>68+d*Math.sin(f*e+i.wph)+.4*d*Math.sin(2.3*f*e+i.wph*1.7),h=m(72),g=m(28),_=(h+g)/2-68,v=Math.atan2(h-g,44)*180/Math.PI*.9;l(`.ship`).setAttribute(`transform`,`translate(0 ${b(_+.8)}) rotate(${b(v)} 50 62)`);let y=1.6+4*c+(.5+.5*c)*Math.sin(i.ph*1.3);u(`.mt`,S(39.5,52.5,16.5,27.5,y*.8)),u(`.mc`,S(37.8,54.2,29.5,43,y)),u(`.ft`,S(57.5,66.5,24.5,33.4,y*.7)),u(`.fc`,S(57,67,35.5,46,y*.9)),u(`.jib`,`M62.6 24L87 43Q${b(76+y*.6)} ${b(42-y*.4)} 67.5 47.5Q${b(64+y*.5)} 35 62.6 24Z`),u(`.lat`,`M25.4 36.6L35.2 22.6Q${b(35+y*.7)} 34 ${b(31.5+y*.2)} 45Q${b(27.5+y*.4)} 41 25.4 36.6Z`);let C=10+5*c,w=.6+1.1*c,T=.55+.25*c,E=2*(1-c),D=[],O=[],k=e=>12.5+w*e*Math.sin(T*e*12-i.ph*2.2)+E*e*e;for(let e=0;e<=10;e++){let t=e/10,n=45.4-t*C,r=k(t),i=6-1.6*t;D.push(b(n)+` `+b(r)),O.unshift(b(n)+` `+b(r+i))}u(`.flag`,`M`+D.join(`L`)+`L`+O.join(`L`)+`Z`);let A=.42;l(`.roger`).setAttribute(`transform`,`translate(${b(45.4-A*C)} ${b(k(A)+2.6)}) scale(.95)`);let j=7+5*c,M=[],N=[];for(let e=0;e<=6;e++){let t=e/6,n=61.4-t*j,r=21+(.5+.9*c)*t*Math.sin(t*7-i.ph*2.6)+1.6*(1-c)*t*t,a=1.6*(1-t)+.15;M.push(b(n)+` `+b(r)),N.unshift(b(n)+` `+b(r+a))}u(`.pen`,`M`+M.join(`L`)+`L`+N.join(`L`)+`Z`);let P=l(`.wake`);P&&(P.setAttribute(`d`,`M24 ${b(m(24)-.3)}Q16 ${b(m(16)+.8)} 4 ${b(m(6)+.2)}`),P.setAttribute(`stroke-dashoffset`,String(b(-(i.wph*6)%11))),P.setAttribute(`opacity`,String(b(.25+.45*c))));let F=l(`.spray`);F&&(F.setAttribute(`opacity`,String(r?0:b(Math.max(0,c-.2)))),[...F.children].forEach((e,t)=>{let n=(i.ph*.5+t*.25)%1;e.setAttribute(`cx`,String(b(73+n*(5+t)))),e.setAttribute(`cy`,String(b(m(74)-1-Math.sin(n*Math.PI)*(3+t*.6))))}));let I=l(`.streaks`);I&&(I.setAttribute(`opacity`,String(r?0:b(Math.max(0,c-.25)*.7))),i.sk+=n*(40+70*c),[...I.children].forEach((e,t)=>{let n=100-(i.sk+t*29)%116,r=14+t*9+t%2*3;e.setAttribute(`d`,`M${b(n)} ${r}h${b(5+6*c)}`)}))}var w={en:`Raising the anchor…`,fr:`On lève l’ancre…`,yue:`準備起錨…`},T=e=>e!=null&&Object.hasOwn(w,e),E=`en`;try{let e=localStorage.getItem(`plunder-lang`);T(e)&&(E=e)}catch{}var D=document.getElementById(`boot`);D&&(D.innerHTML=function(e,t={}){h(),v();let n=`boatLoad`+(t.small?` small`:``)+(t.col?` col`:``),r=t.progress==null?``:` data-p="${Math.max(0,Math.min(1,+t.progress||0))}"`,i=e?`<span class="txt">${_(e)}</span>`:``;return`<span class="${n}" role="status" aria-live="polite"${r}>${s(f+ ++d)}${i}</span>`}(w[E],{col:!0}));try{`serviceWorker`in navigator&&(location.protocol===`https:`||/[?&]sw=1\b/.test(location.search))&&addEventListener(`load`,()=>{document.querySelector(`script[src^="game-"]`)&&navigator.serviceWorker.register(`sw.js`).catch(()=>{})})}catch{}})();</script>
 
 <canvas id="sea"></canvas>
 
@@ -822,7 +823,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
 
 <section id="title" class="screen">
   <a id="homeLink" href="../index.html" title="Julien's projects" aria-label="Julien's projects"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-t>Julien's projects</span></a>
-  <button type="button" class="ver" aria-label="Version 2.69.1">v2.69.1</button>
+  <button type="button" class="ver" aria-label="Version 3.0.3">v3.0.3</button>
   <h1 data-t>Plunder<br>or Sink</h1>
   <p data-t>Build a ship, raid fat merchants, bank your doubloons at a pirate haven, and never let the admiral's fleet find you.</p>
   <p id="offlineNote" role="status" hidden></p>
@@ -864,7 +865,7 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
     <button type="button" class="bchip" id="bSpeed" data-t>Speed ▸</button>
   </div>
   <div id="bHelpBox" hidden>
-    <p data-t>Each round has <b>3 steps</b>. Give each of your ships up to 3 orders, in the order you want them carried out. In every step <b>whoever started the fight acts first</b>: you, when you raid or engage; the navy, when a patrol runs you down. Merchants always act last. The red tag above each enemy shows what it will do in each step.</p>
+    <p data-t>Each round, give each of your ships <b>one order</b>. <b>Whoever started the fight acts first</b>: you, when you raid or engage; the navy, when a patrol runs you down. Then the other side has its turn. Merchants always act last. The red tag above each enemy shows what it will do.</p>
     <p data-t><b>Round shot</b> smashes hulls. <b>Chain shot</b> shreds sails so they can't flee. <b>Grapeshot</b> and <b>muskets</b> kill crew at medium or close range. Cannons must be <b>reloaded</b> after each shot.</p>
     <p data-t><b>Close in</b> to close range, then <b>Board</b> to capture a ship and all its gold. Sinking a merchant loses most of its gold. Beaten merchants may surrender to a black flag.</p>
     <p data-t><b>Auto-play</b>: pick <b>Attack and board</b>, <b>Attack and kill the crew</b> or <b>Attack and sink</b>, and your ships give their own orders round after round until you stop it.</p>
@@ -910,6 +911,6 @@ body.purseOn #advNudge.inBattle{top:calc(52px + var(--purseH))}
   <button id="skip" type="button"><span data-t>Skip</span> ›</button>
 </div>
 
-<script src="game-DWCWHZUG.js"></script>
+<script src="game-omcmleaf.js"></script>
 </body>
 </html>

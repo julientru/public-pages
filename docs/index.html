@@ -76,7 +76,7 @@
   .icon.photo { position: relative; overflow: hidden; background: none; }
   /* A project's own app icon, full bleed in the rounded tile. */
   .icon.app { overflow: hidden; background: none; }
-  .icon.app svg { width: 100%; height: 100%; display: block; }
+  .icon.app svg, .icon.app img { width: 100%; height: 100%; display: block; }
   .icon.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
   /* Same scanline texture as the Who is Julien page, kept in full color. */
   .icon.photo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(15,23,32,.18) 0 1px, transparent 1px 4px); pointer-events: none; }
@@ -135,7 +135,8 @@
     </li>
     <li>
       <a class="card" href="./army-rush/index.html" style="--hue:130">
-        <span class="icon" aria-hidden="true">🏰</span>
+        <!-- The Army Rush City game icon (same as its browser tab and phone Home Screen icon). -->
+        <span class="icon app" aria-hidden="true"><img src="./army-rush/icon.svg" width="52" height="52" alt=""></span>
         <span class="body">
           <span class="name">Army rush</span>
           <span class="desc">Protect your city from waves of invaders, then grow it through the ages, from a small village to a modern city.</span>
