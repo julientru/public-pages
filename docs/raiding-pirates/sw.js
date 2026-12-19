@@ -6,11 +6,11 @@ copy only when the internet can't be reached in a few seconds. The game file is 
 a game file is never stale. Supabase and every other site are left alone. */
 /** This file runs as a classic service worker (no modules): `self` is the worker's global scope. */
 const sw = self;
-const CACHE = "plunder-3.2.0-game-h3ajcqm6.js";
+const CACHE = "plunder-3.3.0-game-o3j2qjqr.js";
 const FILES = [
 	"./",
 	"./index.html",
-	"./game-h3ajcqm6.js",
+	"./game-o3j2qjqr.js",
 	"./icon.svg",
 	"./icon-32.png",
 	"./apple-touch-icon.png",
