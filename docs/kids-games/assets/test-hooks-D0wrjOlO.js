@@ -1,0 +1,1 @@
+function e(e,t){Object.assign(window,{[e]:t})}export{e as t};

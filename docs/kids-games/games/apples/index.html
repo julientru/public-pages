@@ -1,1 +1,54 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"> <title>Apple Grab</title> <link rel="icon" href="../../favicon.svg" type="image/svg+xml"> <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32"> <link rel="apple-touch-icon" href="../../apple-touch-icon.png"> <link rel="stylesheet" href="../../css/style.563d2a2e.css"> <link rel="stylesheet" href="../../css/duel.1b462c3f.css"> <style>.middle{flex-direction:column;gap:6px}.middle .home{position:absolute;left:8px}.middle .to-start{position:absolute;right:8px}.middle{position:relative}.tree{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:520px;gap:2px;font-size:min(7.5vw, 5dvh, 44px);line-height:1.15;padding:0 60px}.tree span{transition:opacity .4s ease,transform .4s ease;text-align:center}.tree span.gone{opacity:0;transform:scale(.3)}.left{font-size:1.3rem;font-weight:700}.takes{display:flex;gap:10px}.take{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(27vw,17dvh,130px);aspect-ratio:1;border:none;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font:inherit;font-size:min(10vw, 6dvh, 3rem);font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}.take small{font-size:.45em;line-height:1.2}.take:disabled{opacity:.3;cursor:default}.side.waiting .takes{visibility:hidden}.side.waiting{filter:saturate(.4)}.side:not(.waiting) .who{animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.12)}}</style> </head> <body class="duel" data-no-footer> <section class="side top"> <div class="stars"></div> <div class="who"></div> <div class="takes"></div> </section> <div class="middle"> <a class="btn home" href="../../index.html#players=2" aria-label="Back to games">🏠</a> <button class="btn to-start" id="to-start" aria-label="Back to the start of this game">⏮️</button> <div class="tree" id="tree" aria-live="polite"></div> </div> <section class="side bottom"> <div class="stars"></div> <div class="who"></div> <div class="takes"></div> </section> <div class="overlay" id="overlay"> <div class="half top"></div> <div class="center"> <a class="btn home" href="../../index.html#players=2" aria-label="Back to games">🏠</a> <button class="btn go" id="go"></button> </div> <div class="half bottom"></div> </div> <script src="../../js/i18n.5101736c.js"></script> <script src="../../js/duel.350c0c92.js"></script> <script src="strings.f3b84cd7.js"></script> <script src="apples.6829e632.js"></script> <script src="../../js/version.1c3108aa.js"></script> <script src="../../js/config.2f3b72a6.js"></script> <script src="../../js/seen.7242bc45.js"></script> </body> </html> 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Apple Grab</title>
+  <style>.middle{flex-direction:column;gap:6px}.middle .home{position:absolute;left:8px}.middle .to-start{position:absolute;right:8px}.middle{position:relative}.tree{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;width:100%;max-width:520px;padding:0 60px;font-size:min(7.5vw,5dvh,44px);line-height:1.15;display:grid}.tree span{text-align:center;transition:opacity .4s,transform .4s}.tree span.gone{opacity:0;transform:scale(.3)}.left{font-size:1.3rem;font-weight:700}.takes{gap:10px;display:flex}.take{aspect-ratio:1;background:var(--card);width:min(27vw,17dvh,130px);box-shadow:var(--shadow);font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation;border:none;border-radius:18px;flex-direction:column;justify-content:center;align-items:center;font-size:min(10vw,6dvh,3rem);font-weight:700;display:flex}.take small{font-size:.45em;line-height:1.2}.take:disabled{opacity:.3;cursor:default}.side.waiting .takes{visibility:hidden}.side.waiting{filter:saturate(.4)}.side:not(.waiting) .who{animation:1s ease-in-out infinite alternate pulse}@keyframes pulse{to{transform:scale(1.12)}}</style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kids Games">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script type="module" crossorigin src="../../assets/apples-BvpW89IT.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-D-DI3DNa.js">
+  <link rel="modulepreload" crossorigin href="../../assets/duel-B5phxreT.js">
+  <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
+  <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
+  <link rel="stylesheet" crossorigin href="../../assets/page-DdoyBjG8.css">
+  <link rel="stylesheet" crossorigin href="../../assets/duel-B61Latti.css">
+</head>
+<body class="duel" data-no-footer>
+  <section class="side top">
+    <div class="stars"></div>
+    <div class="who"></div>
+    <div class="takes"></div>
+  </section>
+
+  <div class="middle">
+    <a class="btn home" href="../../index.html#players=2" aria-label="Back to games">🏠</a>
+    <button class="btn to-start" id="to-start" aria-label="Back to the start of this game">⏮️</button>
+    <div class="tree" id="tree" aria-live="polite"></div>
+  </div>
+
+  <section class="side bottom">
+    <div class="stars"></div>
+    <div class="who"></div>
+    <div class="takes"></div>
+  </section>
+
+  <div class="overlay" id="overlay">
+    <div class="half top"></div>
+    <div class="center">
+      <a class="btn home" href="../../index.html#players=2" aria-label="Back to games">🏠</a>
+      <button class="btn go" id="go"></button>
+    </div>
+    <div class="half bottom"></div>
+  </div>
+
+</body>
+</html>

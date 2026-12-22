@@ -1,1 +1,44 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Odd One Out</title> <link rel="icon" href="../../favicon.svg" type="image/svg+xml"> <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32"> <link rel="apple-touch-icon" href="../../apple-touch-icon.png"> <link rel="stylesheet" href="../../css/style.563d2a2e.css"> <style>.board{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(100%,420px)}.board.five{grid-template-columns:repeat(3,1fr);width:min(100%,520px)}.choice{aspect-ratio:1;border:none;border-radius:24px;background:#fff;font-size:clamp(2.8rem, 15vw, 4.5rem);box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;position:relative}.choice .key{position:absolute;top:6px;left:10px;font-size:.9rem;opacity:.5}.choice.right{background:var(--green)}.choice.wrong{background:#ffd6d6;opacity:.6}.choice:focus-visible{outline:4px solid var(--blue);outline-offset:3px}.hint{font-size:1.3rem;text-align:center;min-height:1.8rem;margin-top:12px}</style> </head> <body> <div class="topbar"> <a class="btn home" href="../../index.html" aria-label="Back to games">🏠</a> <h1>🔍 Odd One Out</h1> <button class="btn go" id="restart">New game</button> </div> <div class="stats"> <span>⭐ Stars: <b id="stars">0</b></span> <span>🔢 Round: <b id="round">1</b> / 10</span> </div> <div class="message" id="message">Which one does not belong?</div> <div class="board" id="board"></div> <div class="hint" id="hint"></div> <p class="help">Tap the picture that is different from the others. Keys 1–5 work too.</p> <script src="../../js/i18n.5101736c.js"></script> <script src="../../js/config.2f3b72a6.js"></script> <script src="../../js/loader.63f22af1.js"></script> <script src="../../js/accounts.e3a8b934.js"></script> <script src="../../js/badges.6ab66e81.js"></script> <script src="strings.99943eb6.js"></script> <script src="odd.8c7a6fbf.js"></script> <script src="../../js/version.1c3108aa.js"></script> <script src="../../js/seen.7242bc45.js"></script> </body> </html> 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odd One Out</title>
+  <style>.board{grid-template-columns:repeat(2,1fr);gap:14px;width:min(100%,420px);display:grid}.board.five{grid-template-columns:repeat(3,1fr);width:min(100%,520px)}.choice{aspect-ratio:1;box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;background:#fff;border:none;border-radius:24px;font-size:clamp(2.8rem,15vw,4.5rem);position:relative}.choice .key{opacity:.5;font-size:.9rem;position:absolute;top:6px;left:10px}.choice.right{background:var(--green)}.choice.wrong{opacity:.6;background:#ffd6d6}.choice:focus-visible{outline:4px solid var(--blue);outline-offset:3px}.hint{text-align:center;min-height:1.8rem;margin-top:12px;font-size:1.3rem}</style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kids Games">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script type="module" crossorigin src="../../assets/odd-Bbc0fO16.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-D-DI3DNa.js">
+  <link rel="modulepreload" crossorigin href="../../assets/test-hooks-D0wrjOlO.js">
+  <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
+  <link rel="modulepreload" crossorigin href="../../assets/badges-B2pmwGzO.js">
+  <link rel="modulepreload" crossorigin href="../../assets/keys-naS2RAr-.js">
+  <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
+  <link rel="stylesheet" crossorigin href="../../assets/page-DdoyBjG8.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="btn home" href="../../index.html" aria-label="Back to games">🏠</a>
+    <h1>🔍 Odd One Out</h1>
+    <button class="btn go" id="restart">New game</button>
+  </div>
+
+  <div class="stats">
+    <span>⭐ Stars: <b id="stars">0</b></span>
+    <span>🔢 Round: <b id="round">1</b> / 10</span>
+  </div>
+  <div class="message" id="message">Which one does not belong?</div>
+
+  <div class="board" id="board"></div>
+  <div class="hint" id="hint"></div>
+  <p class="help">Tap the picture that is different from the others. Keys 1–5 work too.</p>
+
+</body>
+</html>

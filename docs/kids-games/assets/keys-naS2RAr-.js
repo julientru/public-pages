@@ -1,0 +1,1 @@
+function e(e,t){if(!/^[1-9]$/.test(e.key))return null;let n=Number(e.key)-1;return n<t?n:null}var t=e=>e.key===`p`||e.key===`P`||e.key===`Escape`;export{e as n,t};

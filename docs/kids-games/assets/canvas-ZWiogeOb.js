@@ -1,0 +1,1 @@
+function e(e,t,n,r,i,a){e.beginPath(),e.moveTo(t+a,n),e.arcTo(t+r,n,t+r,n+i,a),e.arcTo(t+r,n+i,t,n+i,a),e.arcTo(t,n+i,t,n,a),e.arcTo(t,n,t+r,n,a),e.closePath()}function t(e,t,n,r){let i=1-Math.exp(-n*r);e.x+=(t.x-e.x)*i,e.y+=(t.y-e.y)*i}var n=(e=2.5)=>Math.min(window.devicePixelRatio||1,e);export{n,e as r,t};

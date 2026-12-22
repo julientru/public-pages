@@ -1,0 +1,1 @@
+var e=[{name:`Easy`,start:0,level:`easy`},{name:`Normal`,start:3,level:`normal`},{name:`Hard`,start:6,level:`hard`},{name:`Mega-hard`,start:9,level:`mega`}],t=(e,t)=>t.reduce((t,n,r)=>e>=n.start?r:t,0),n=(e,n)=>e.map((e,r)=>({...e,number:r,difficulty:t(r,n)}));export{n,e as t};

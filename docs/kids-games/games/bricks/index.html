@@ -1,1 +1,158 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"> <title>Legoworld</title> <link rel="icon" href="../../favicon.svg" type="image/svg+xml"> <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32"> <link rel="apple-touch-icon" href="../../apple-touch-icon.png"> <link rel="stylesheet" href="../../css/style.563d2a2e.css"> <style>body,html{height:100%;overflow:hidden}body{padding:0;background:#bfe6ff}#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}#view{display:block;width:100%;height:100%;touch-action:none;border-radius:0;box-shadow:none}.hud{position:absolute;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}.hud-row{width:100%;max-width:900px;display:flex;align-items:center;gap:6px}.hud .btn{pointer-events:auto;min-width:44px;min-height:44px;padding:4px 8px;font-size:1.2rem}.hud .btn.sound-toggle{background:#b9b9c8}.title{flex:1 1 auto;min-width:0;padding:8px 12px;border-radius:999px;background:#e8442e;color:#fff;font-weight:700;text-align:center;font-size:clamp(.9rem, 4vw, 1.3rem);box-shadow:var(--shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.3)}.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:clamp(.85rem, 3.6vw, 1.05rem)}.chips span{background:rgba(255,255,255,.9);padding:3px 12px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.chips span[hidden],[hidden]{display:none!important}.hint{margin:0;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.88);font-size:clamp(.8rem, 3.5vw, 1rem);text-align:center;max-width:520px}.hint.flash{animation:flash .6s ease-out}@keyframes flash{0%,60%{background:#ffd93d}}.picture{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(6px,env(safe-area-inset-top)) + 118px);width:120px;height:96px;transition:width .25s,height .25s}.picture .pic-view{width:100%;height:100%;padding:0;border:3px solid #fff;border-radius:14px;background:#eaf6ff;box-shadow:var(--shadow);cursor:zoom-in;overflow:hidden;display:block}.picture svg{width:100%;height:100%;display:block}.picture.big{width:min(92vw,520px);height:min(70vh,400px);z-index:5}.picture.big .pic-view{cursor:zoom-out}.picture .pic-close{display:none;position:absolute;top:-12px;right:-6px;width:46px;height:46px;padding:0;border:3px solid #fff;border-radius:50%;background:#e63946;color:#fff;font:900 1.5rem/1 inherit;box-shadow:var(--shadow);cursor:pointer;align-items:center;justify-content:center}.picture.big .pic-close{display:flex}.tools{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:calc(var(--pal,118px) + 12px);display:grid;gap:6px}.tools .btn{min-width:48px;min-height:48px;padding:4px;font-size:1.35rem;background:#fff;color:var(--ink)}.tools .btn[aria-pressed=true]{background:var(--accent);color:#fff}.tools .btn.walk{background:var(--purple);color:#fff}.tools .btn:disabled{opacity:.4}.palette{position:absolute;left:0;right:0;bottom:0;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.92);box-shadow:0 -4px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;gap:6px}.row-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}.sizes .size{flex:0 0 auto;width:64px;height:52px;border-radius:12px;border:3px solid transparent;background:#f1f1f5;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.sizes .size[aria-pressed=true]{border-color:var(--ink);background:#fff}.sizes .size.next{animation:next .9s ease-in-out infinite}@keyframes next{50%{border-color:#ffb100;transform:translateY(-3px)}}.sizes .size svg{max-width:54px;max-height:42px}.colors .color{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.15);cursor:pointer;padding:0}.colors .color[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}.colors .color.next{animation:nextc .9s ease-in-out infinite}@keyframes nextc{50%{box-shadow:0 0 0 4px #ffb100}}.colors .color.glass{background-image:linear-gradient(135deg,rgba(255,255,255,.9) 0 30%,transparent 30% 45%,rgba(255,255,255,.7) 45% 55%,transparent 55%)}.walk-ui .btn{position:absolute;pointer-events:auto}.walk-ui .exit{right:max(8px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));background:var(--green)}.walk-ui .up{right:max(8px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px);background:#fff;color:var(--ink)}.stick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.8);touch-action:none}.stick .knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:var(--shadow)}.walk-tip{position:absolute;left:50%;bottom:170px;transform:translateX(-50%)}.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);z-index:10}.over .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:12px;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;text-align:center;display:flex;flex-direction:column;gap:12px;animation:pop .3s ease-out}.over .card.wide{width:min(640px,calc(100% - 24px))}.over .card h2{margin:0;font-size:clamp(1.4rem, 6vw, 1.9rem)}.over .card p{margin:0;font-size:1.1rem}.over .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.over .card .col{display:flex;flex-direction:column;gap:8px}.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.designs .btn{flex-direction:column;gap:0;padding:6px 4px;min-width:0;font-size:clamp(.78rem, 3.3vw, .95rem);line-height:1.1;background:#f1f1f5;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}.designs .btn span{font-size:2rem;line-height:1.2}.designs .btn[aria-pressed=true]{background:#ffd93d;outline:3px solid var(--ink)}.cx-box{display:grid;gap:4px;justify-items:center;background:#f6f6fa;border-radius:14px;padding:8px 10px}.cx-box p b{color:var(--accent)}.cx-row{display:flex;align-items:center;gap:8px;width:100%;font-size:1.4rem}.cx-row input{flex:1 1 auto;min-width:0;height:40px;accent-color:#e8442e;cursor:pointer}.cx-pic{width:160px;height:110px;background:#eaf6ff;border-radius:10px;overflow:hidden}.cx-pic svg{width:100%;height:100%;display:block}.cx-box small{font-size:.9rem;color:#555}.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.levels .btn{flex-direction:column;gap:2px;min-width:0;padding:8px 6px;line-height:1.15;font-size:clamp(1rem, 4.4vw, 1.25rem)}.levels .btn small{font-size:clamp(.7rem, 3.1vw, .85rem);font-weight:400}.levels .btn[data-level=easy]{background:var(--green)}.levels .btn[data-level=normal]{background:var(--blue)}.levels .btn[data-level=hard]{background:#f08a24}.levels .btn[data-level=mega]{background:var(--accent)}.levels .btn .best:empty{display:none}.card label.name{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:1.1rem}.card input[type=text]{font:inherit;font-size:1.2rem;padding:10px 12px;border-radius:12px;border:3px solid #ccd;text-align:center}.gallery{display:flex;flex-direction:column;gap:10px;text-align:left}.gallery .item{display:flex;gap:10px;align-items:center;background:#f6f6fa;border-radius:14px;padding:8px}.gallery .thumb{flex:0 0 96px;height:76px;background:#eaf6ff;border-radius:10px;overflow:hidden}.gallery .thumb svg{width:100%;height:100%;display:block}.gallery .info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}.gallery .info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gallery .info small{font-size:.85rem}.gallery .btns{display:flex;gap:4px;flex-wrap:wrap}.gallery .btns .btn{min-height:40px;min-width:40px;padding:4px 8px;font-size:.95rem}.small-note{font-size:.85rem!important;color:#555}@keyframes pop{from{transform:scale(.6);opacity:0}}@media (max-height:520px) and (orientation:landscape){.tools{grid-template-columns:repeat(2,auto)}.tools .btn{min-width:42px;min-height:42px;font-size:1.15rem}.sizes .size{height:44px;width:56px}.colors .color{width:32px;height:32px}.picture{top:calc(max(6px,env(safe-area-inset-top)) + 56px)}.hint{display:none}}</style> </head> <body data-no-footer> <div id="stage"> <canvas id="view" aria-label="Legoworld"></canvas> <div class="hud" id="hud"> <div class="hud-row" id="hud-row"> <a class="btn home" href="../../index.html" aria-label="Back to games">🏠</a> <button class="btn" id="menu-btn" aria-label="Pause">⏸️</button> <div class="title" id="title">🧱 Legoworld</div> <button class="btn go" id="save-btn" aria-label="Name and save">💾</button> </div> <div class="chips" id="chips"> <span>🧱 <b id="count">0</b></span> <span id="match-chip">🎯 <b id="match">0%</b></span> <span id="best-chip">🏆 <b id="best">0</b></span> </div> <p class="hint" id="hint"></p> </div> <div class="picture" id="picture" hidden> <button class="pic-view" id="pic-view" aria-label="The picture to build"></button> <button class="pic-close" id="pic-close" aria-label="Make the picture small">✕</button> </div> <div class="tools" id="tools"> <button class="btn" id="rotate" aria-label="Turn the brick">🔄</button> <button class="btn" id="erase" aria-label="Take bricks away" aria-pressed="false">🧽</button> <button class="btn" id="undo" aria-label="Undo">↩️</button> <button class="btn" id="zin" aria-label="Zoom in">➕</button> <button class="btn" id="zout" aria-label="Zoom out">➖</button> <button class="btn walk" id="walk" aria-label="Walk inside">🚶</button> </div> <div class="palette" id="palette"> <div class="row-scroll sizes" id="sizes" role="group" aria-label="Bricks"></div> <div class="row-scroll colors" id="colors" role="group" aria-label="Colours"></div> </div> <div class="walk-ui" id="walk-ui" hidden> <div class="stick" id="stick"><div class="knob" id="knob"></div></div> <button class="btn up" id="walk-up" aria-label="Look from above">🦅</button> <button class="btn exit" id="walk-exit">🧱 Build</button> <p class="hint walk-tip" id="walk-tip">Move with the circle, slide to look around.</p> </div> <div class="over" id="start" hidden> <div class="card wide"> <h2>🧱 Legoworld</h2> <p>What do you want to build?</p> <div class="designs" id="designs"></div> <div class="cx-box" id="cx-box"> <p>How big? <b id="cx-name"></b></p> <div class="cx-row"> <span aria-hidden="true">🧱</span> <input type="range" id="cx" min="1" max="6" step="1" value="3" aria-label="How many bricks"> <span aria-hidden="true">🏰</span> </div> <div class="cx-pic" id="cx-pic" aria-hidden="true"></div> <small id="cx-info"></small> </div> <p id="level-q">How hard?</p> <div class="levels" id="levels"> <button class="btn" data-level="easy"><span>Easy</span><small>See-through model, the next brick blinks</small><small class="best"></small></button> <button class="btn" data-level="normal"><span>Normal</span><small>See-through model to fill</small><small class="best"></small></button> <button class="btn" data-level="hard"><span>Hard</span><small>Only a picture</small><small class="best"></small></button> <button class="btn" data-level="mega"><span>Mega-hard</span><small>Nothing: build it from your head</small><small class="best"></small></button> </div> <button class="btn go" id="free-go" hidden>🧱 Start building!</button> <button class="btn" id="open-gallery">📂 My buildings</button> </div> </div> <div class="over" id="resume" hidden> <div class="card"> <h2 id="resume-title"></h2> <p id="resume-text"></p> <div class="row"> <button class="btn go" id="resume-go">▶️ Keep building</button> <button class="btn" id="resume-new">🆕 Something new</button> </div> </div> </div> <div class="over" id="menu" hidden> <div class="card"> <h2>⏸️ Paused</h2> <div class="col"> <button class="btn go" data-act="close">▶️ Keep building</button> <button class="btn" data-act="save">💾 Name and save</button> <button class="btn" data-act="gallery">📂 My buildings</button> <button class="btn warn" data-act="new">🆕 Build something new</button> <a class="btn home" href="../../index.html">🏠 Games</a> </div> </div> </div> <div class="over" id="done" hidden> <div class="card"> <h2 id="done-title"></h2> <p>Give it a name and save it!</p> <div class="row"> <button class="btn go" id="done-save">💾 Name and save</button> <button class="btn" id="done-close">🧱 Keep building</button> </div> </div> </div> <div class="over" id="save" hidden> <div class="card"> <h2>💾 Name and save</h2> <form id="save-form" class="col"> <label class="name">What is it called? <input type="text" id="save-name" maxlength="30" autocomplete="off" required></label> <button class="btn go" type="submit">💾 Save</button> </form> <div class="col" id="saved" hidden> <p id="saved-text"></p> <p class="small-note">The 3D picture turns and zooms when you open it in a web browser. The 3D model opens in 3D viewers, to walk and fly around it.</p> <div class="row"> <button class="btn" id="dl-svg">🧊 3D picture (.svg)</button> <button class="btn" id="dl-glb">📦 3D model (.glb)</button> </div> </div> <button class="btn" id="save-close">🧱 Keep building</button> </div> </div> <div class="over" id="gallery" hidden> <div class="card wide"> <h2>📂 My buildings</h2> <div class="gallery" id="gallery-list"></div> <button class="btn" id="gallery-close">↩️ Back</button> </div> </div> </div> <script src="../../js/i18n.5101736c.js"></script> <script src="../../js/config.2f3b72a6.js"></script> <script src="../../js/loader.63f22af1.js"></script> <script src="../../js/accounts.e3a8b934.js"></script> <script src="../../js/badges.6ab66e81.js"></script> <script src="../../js/sound.dccff695.js"></script> <script src="../../js/lib/three.7b1c5d75.min.js"></script> <script src="strings.cebe90c0.js"></script> <script src="designs.300dbae2.js"></script> <script src="export.f8373616.js"></script> <script src="bricks.a50863f4.js"></script> <script src="../../js/version.1c3108aa.js"></script> <script src="../../js/seen.7242bc45.js"></script> </body> </html> 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Legoworld</title>
+  <style>html,body{height:100%;overflow:hidden}body{background:#bfe6ff;padding:0}#stage{-webkit-user-select:none;user-select:none;position:fixed;inset:0;overflow:hidden}#view{touch-action:none;width:100%;height:100%;box-shadow:none;border-radius:0;display:block}.hud{top:max(6px, env(safe-area-inset-top));left:max(6px, env(safe-area-inset-left));right:max(6px, env(safe-area-inset-right));pointer-events:none;flex-direction:column;align-items:center;gap:6px;display:flex;position:absolute}.hud-row{align-items:center;gap:6px;width:100%;max-width:900px;display:flex}.hud .btn{pointer-events:auto;min-width:44px;min-height:44px;padding:4px 8px;font-size:1.2rem}.hud .btn.sound-toggle{background:#b9b9c8}.title{color:#fff;text-align:center;min-width:0;box-shadow:var(--shadow);white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 2px #0000004d;background:#e8442e;border-radius:999px;flex:auto;padding:8px 12px;font-size:clamp(.9rem,4vw,1.3rem);font-weight:700;overflow:hidden}.chips{flex-wrap:wrap;justify-content:center;gap:8px;font-size:clamp(.85rem,3.6vw,1.05rem);display:flex}.chips span{background:#ffffffe6;border-radius:12px;padding:3px 12px;box-shadow:0 3px #0000001f}.chips span[hidden],[hidden]{display:none!important}.hint{text-align:center;background:#ffffffe0;border-radius:12px;max-width:520px;margin:0;padding:4px 12px;font-size:clamp(.8rem,3.5vw,1rem)}.hint.flash{animation:.6s ease-out flash}@keyframes flash{0%,60%{background:#ffd93d}}.picture{right:max(8px, env(safe-area-inset-right));top:calc(max(6px, env(safe-area-inset-top)) + 118px);width:120px;height:96px;transition:width .25s,height .25s;position:absolute}.picture .pic-view{width:100%;height:100%;box-shadow:var(--shadow);cursor:zoom-in;background:#eaf6ff;border:3px solid #fff;border-radius:14px;padding:0;display:block;overflow:hidden}.picture svg{width:100%;height:100%;display:block}.picture.big{z-index:5;width:min(92vw,520px);height:min(70vh,400px)}.picture.big .pic-view{cursor:zoom-out}.picture .pic-close{color:#fff;width:46px;height:46px;box-shadow:var(--shadow);cursor:pointer;background:#e63946;border:3px solid #fff;border-radius:50%;justify-content:center;align-items:center;padding:0;font:900 1.5rem/1 inherit;display:none;position:absolute;top:-12px;right:-6px}.picture.big .pic-close{display:flex}.tools{right:max(8px, env(safe-area-inset-right));bottom:calc(var(--pal,118px) + 12px);gap:6px;display:grid;position:absolute}.tools .btn{min-width:48px;min-height:48px;color:var(--ink);background:#fff;padding:4px;font-size:1.35rem}.tools .btn[aria-pressed=true]{background:var(--accent);color:#fff}.tools .btn.walk{background:var(--purple);color:#fff}.tools .btn:disabled{opacity:.4}.palette{padding:8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));background:#ffffffeb;flex-direction:column;gap:6px;display:flex;position:absolute;bottom:0;left:0;right:0;box-shadow:0 -4px #00000014}.row-scroll{scrollbar-width:thin;gap:6px;padding-bottom:2px;display:flex;overflow-x:auto}.sizes .size{cursor:pointer;background:#f1f1f5;border:3px solid #0000;border-radius:12px;flex:none;justify-content:center;align-items:center;width:64px;height:52px;padding:0;display:flex}.sizes .size[aria-pressed=true]{border-color:var(--ink);background:#fff}.sizes .size.next{animation:.9s ease-in-out infinite next}@keyframes next{50%{border-color:#ffb100;transform:translateY(-3px)}}.sizes .size svg{max-width:54px;max-height:42px}.colors .color{cursor:pointer;border:3px solid #fff;border-radius:50%;flex:none;width:38px;height:38px;padding:0;box-shadow:0 0 0 2px #00000026}.colors .color[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}.colors .color.next{animation:.9s ease-in-out infinite nextc}@keyframes nextc{50%{box-shadow:0 0 0 4px #ffb100}}.colors .color.glass{background-image:linear-gradient(135deg,#ffffffe6 0 30%,#0000 30% 45%,#ffffffb3 45% 55%,#0000 55%)}.walk-ui .btn{pointer-events:auto;position:absolute}.walk-ui .exit{right:max(8px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom));background:var(--green)}.walk-ui .up{right:max(8px, env(safe-area-inset-right));bottom:calc(max(12px, env(safe-area-inset-bottom)) + 70px);color:var(--ink);background:#fff}.stick{left:max(20px, env(safe-area-inset-left));bottom:max(24px, env(safe-area-inset-bottom));touch-action:none;background:#ffffff59;border:3px solid #fffc;border-radius:50%;width:130px;height:130px;position:absolute}.stick .knob{width:56px;height:56px;box-shadow:var(--shadow);background:#ffffffe6;border-radius:50%;margin:-28px 0 0 -28px;position:absolute;top:50%;left:50%}.walk-tip{position:absolute;bottom:170px;left:50%;transform:translate(-50%)}.over{z-index:10;background:#00000047;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.over .card{border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;background:#fff;flex-direction:column;gap:12px;width:min(460px,100% - 24px);max-height:calc(100% - 24px);margin:12px;padding:18px 20px;animation:.3s ease-out pop;display:flex;overflow-y:auto}.over .card.wide{width:min(640px,100% - 24px)}.over .card h2{margin:0;font-size:clamp(1.4rem,6vw,1.9rem)}.over .card p{margin:0;font-size:1.1rem}.over .card .row{flex-wrap:wrap;justify-content:center;gap:8px;display:flex}.over .card .col{flex-direction:column;gap:8px;display:flex}.designs{grid-template-columns:repeat(3,1fr);gap:8px;display:grid}.designs .btn{min-width:0;color:var(--ink);background:#f1f1f5;flex-direction:column;gap:0;padding:6px 4px;font-size:clamp(.78rem,3.3vw,.95rem);line-height:1.1;box-shadow:0 4px #0000001f}.designs .btn span{font-size:2rem;line-height:1.2}.designs .btn[aria-pressed=true]{outline:3px solid var(--ink);background:#ffd93d}.cx-box{background:#f6f6fa;border-radius:14px;justify-items:center;gap:4px;padding:8px 10px;display:grid}.cx-box p b{color:var(--accent)}.cx-row{align-items:center;gap:8px;width:100%;font-size:1.4rem;display:flex}.cx-row input{accent-color:#e8442e;cursor:pointer;flex:auto;min-width:0;height:40px}.cx-pic{background:#eaf6ff;border-radius:10px;width:160px;height:110px;overflow:hidden}.cx-pic svg{width:100%;height:100%;display:block}.cx-box small{color:#555;font-size:.9rem}.levels{grid-template-columns:repeat(2,1fr);gap:8px;display:grid}.levels .btn{flex-direction:column;gap:2px;min-width:0;padding:8px 6px;font-size:clamp(1rem,4.4vw,1.25rem);line-height:1.15}.levels .btn small{font-size:clamp(.7rem,3.1vw,.85rem);font-weight:400}.levels .btn[data-level=easy]{background:var(--green)}.levels .btn[data-level=normal]{background:var(--blue)}.levels .btn[data-level=hard]{background:#f08a24}.levels .btn[data-level=mega]{background:var(--accent)}.levels .btn .best:empty{display:none}.card label.name{flex-direction:column;gap:6px;font-size:1.1rem;font-weight:700;display:flex}.card input[type=text]{font:inherit;text-align:center;border:3px solid #ccd;border-radius:12px;padding:10px 12px;font-size:1.2rem}.gallery{text-align:left;flex-direction:column;gap:10px;display:flex}.gallery .item{background:#f6f6fa;border-radius:14px;align-items:center;gap:10px;padding:8px;display:flex}.gallery .thumb{background:#eaf6ff;border-radius:10px;flex:0 0 96px;height:76px;overflow:hidden}.gallery .thumb svg{width:100%;height:100%;display:block}.gallery .info{flex-direction:column;flex:auto;gap:6px;min-width:0;display:flex}.gallery .info b{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.gallery .info small{font-size:.85rem}.gallery .btns{flex-wrap:wrap;gap:4px;display:flex}.gallery .btns .btn{min-width:40px;min-height:40px;padding:4px 8px;font-size:.95rem}.small-note{color:#555;font-size:.85rem!important}@keyframes pop{0%{opacity:0;transform:scale(.6)}}@media (max-height:520px) and (orientation:landscape){.tools{grid-template-columns:repeat(2,auto)}.tools .btn{min-width:42px;min-height:42px;font-size:1.15rem}.sizes .size{width:56px;height:44px}.colors .color{width:32px;height:32px}.picture{top:calc(max(6px, env(safe-area-inset-top)) + 56px)}.hint{display:none}}</style>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#fff8e7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kids Games">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script type="module" crossorigin src="../../assets/bricks-CUt5r6Lt.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-D-DI3DNa.js">
+  <link rel="modulepreload" crossorigin href="../../assets/test-hooks-D0wrjOlO.js">
+  <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
+  <link rel="modulepreload" crossorigin href="../../assets/badges-B2pmwGzO.js">
+  <link rel="modulepreload" crossorigin href="../../assets/sound-f-tbul94.js">
+  <link rel="modulepreload" crossorigin href="../../assets/defineProperty-SYR3ehuq.js">
+  <link rel="modulepreload" crossorigin href="../../assets/three.module-B4OZ6haU.js">
+  <link rel="stylesheet" crossorigin href="../../assets/page-DdoyBjG8.css">
+</head>
+<body data-no-footer>
+  <div id="stage">
+    <canvas id="view" aria-label="Legoworld"></canvas>
+    <div class="hud" id="hud">
+      <div class="hud-row" id="hud-row">
+        <a class="btn home" href="../../index.html" aria-label="Back to games">🏠</a>
+        <button class="btn" id="menu-btn" aria-label="Pause">⏸️</button>
+        <div class="title" id="title">🧱 Legoworld</div>
+        <button class="btn go" id="save-btn" aria-label="Name and save">💾</button>
+      </div>
+      <div class="chips" id="chips">
+        <span>🧱 <b id="count">0</b></span>
+        <span id="match-chip">🎯 <b id="match">0%</b></span>
+        <span id="best-chip">🏆 <b id="best">0</b></span>
+      </div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div class="picture" id="picture" hidden>
+      <button class="pic-view" id="pic-view" aria-label="The picture to build"></button>
+      <button class="pic-close" id="pic-close" aria-label="Make the picture small">✕</button>
+    </div>
+    <div class="tools" id="tools">
+      <button class="btn" id="rotate" aria-label="Turn the brick">🔄</button>
+      <button class="btn" id="erase" aria-label="Take bricks away" aria-pressed="false">🧽</button>
+      <button class="btn" id="undo" aria-label="Undo">↩️</button>
+      <button class="btn" id="zin" aria-label="Zoom in">➕</button>
+      <button class="btn" id="zout" aria-label="Zoom out">➖</button>
+      <button class="btn walk" id="walk" aria-label="Walk inside">🚶</button>
+    </div>
+    <div class="palette" id="palette">
+      <div class="row-scroll sizes" id="sizes" role="group" aria-label="Bricks"></div>
+      <div class="row-scroll colors" id="colors" role="group" aria-label="Colours"></div>
+    </div>
+    <div class="walk-ui" id="walk-ui" hidden>
+      <div class="stick" id="stick"><div class="knob" id="knob"></div></div>
+      <button class="btn up" id="walk-up" aria-label="Look from above">🦅</button>
+      <button class="btn exit" id="walk-exit">🧱 Build</button>
+      <p class="hint walk-tip" id="walk-tip">Move with the circle, slide to look around.</p>
+    </div>
+
+    <div class="over" id="start" hidden>
+      <div class="card wide">
+        <h2>🧱 Legoworld</h2>
+        <p>What do you want to build?</p>
+        <div class="designs" id="designs"></div>
+        <div class="cx-box" id="cx-box">
+          <p>How big? <b id="cx-name"></b></p>
+          <div class="cx-row">
+            <span aria-hidden="true">🧱</span>
+            <input type="range" id="cx" min="1" max="6" step="1" value="3" aria-label="How many bricks">
+            <span aria-hidden="true">🏰</span>
+          </div>
+          <div class="cx-pic" id="cx-pic" aria-hidden="true"></div>
+          <small id="cx-info"></small>
+        </div>
+        <p id="level-q">How hard?</p>
+        <div class="levels" id="levels">
+          <button class="btn" data-level="easy"><span>Easy</span><small>See-through model, the next brick blinks</small><small class="best"></small></button>
+          <button class="btn" data-level="normal"><span>Normal</span><small>See-through model to fill</small><small class="best"></small></button>
+          <button class="btn" data-level="hard"><span>Hard</span><small>Only a picture</small><small class="best"></small></button>
+          <button class="btn" data-level="mega"><span>Mega-hard</span><small>Nothing: build it from your head</small><small class="best"></small></button>
+        </div>
+        <button class="btn go" id="free-go" hidden>🧱 Start building!</button>
+        <button class="btn" id="open-gallery">📂 My buildings</button>
+      </div>
+    </div>
+
+    <div class="over" id="resume" hidden>
+      <div class="card">
+        <h2 id="resume-title"></h2>
+        <p id="resume-text"></p>
+        <div class="row">
+          <button class="btn go" id="resume-go">▶️ Keep building</button>
+          <button class="btn" id="resume-new">🆕 Something new</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="over" id="menu" hidden>
+      <div class="card">
+        <h2>⏸️ Paused</h2>
+        <div class="col">
+          <button class="btn go" data-act="close">▶️ Keep building</button>
+          <button class="btn" data-act="save">💾 Name and save</button>
+          <button class="btn" data-act="gallery">📂 My buildings</button>
+          <button class="btn warn" data-act="new">🆕 Build something new</button>
+          <a class="btn home" href="../../index.html">🏠 Games</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="over" id="done" hidden>
+      <div class="card">
+        <h2 id="done-title"></h2>
+        <p>Give it a name and save it!</p>
+        <div class="row">
+          <button class="btn go" id="done-save">💾 Name and save</button>
+          <button class="btn" id="done-close">🧱 Keep building</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="over" id="save" hidden>
+      <div class="card">
+        <h2>💾 Name and save</h2>
+        <form id="save-form" class="col">
+          <label class="name">What is it called? <input type="text" id="save-name" maxlength="30" autocomplete="off" required></label>
+          <button class="btn go" type="submit">💾 Save</button>
+        </form>
+        <div class="col" id="saved" hidden>
+          <p id="saved-text"></p>
+          <p class="small-note">The 3D picture turns and zooms when you open it in a web browser. The 3D model opens in 3D viewers, to walk and fly around it.</p>
+          <div class="row">
+            <button class="btn" id="dl-svg">🧊 3D picture (.svg)</button>
+            <button class="btn" id="dl-glb">📦 3D model (.glb)</button>
+          </div>
+        </div>
+        <button class="btn" id="save-close">🧱 Keep building</button>
+      </div>
+    </div>
+
+    <div class="over" id="gallery" hidden>
+      <div class="card wide">
+        <h2>📂 My buildings</h2>
+        <div class="gallery" id="gallery-list"></div>
+        <button class="btn" id="gallery-close">↩️ Back</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
