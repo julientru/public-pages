@@ -1,0 +1,1 @@
+import{m as e,s as t}from"./page-D1Iu-Ten.js";function n(n,r,i){for(let a of n)a.addEventListener(`click`,()=>{e(n,e=>e===a),i(t(a,r),a)})}export{n as t};
