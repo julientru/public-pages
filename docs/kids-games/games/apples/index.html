@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Apple Grab</title>
   <style>.middle{flex-direction:column;gap:6px}.middle .home{position:absolute;left:8px}.middle .to-start{position:absolute;right:8px}.middle{position:relative}.tree{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;width:100%;max-width:520px;padding:0 60px;font-size:min(7.5vw,5dvh,44px);line-height:1.15;display:grid}.tree span{text-align:center;transition:opacity .4s,transform .4s}.tree span.gone{opacity:0;transform:scale(.3)}.left{font-size:1.3rem;font-weight:700}.takes{gap:10px;display:flex}.take{aspect-ratio:1;background:var(--card);width:min(27vw,17dvh,130px);box-shadow:var(--shadow);font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation;border:none;border-radius:18px;flex-direction:column;justify-content:center;align-items:center;font-size:min(10vw,6dvh,3rem);font-weight:700;display:flex}.take small{font-size:.45em;line-height:1.2}.take:disabled{opacity:.3;cursor:default}.side.waiting .takes{visibility:hidden}.side.waiting{filter:saturate(.4)}.side:not(.waiting) .who{animation:1s ease-in-out infinite alternate pulse}@keyframes pulse{to{transform:scale(1.12)}}</style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -14,9 +14,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script type="module" crossorigin src="../../assets/apples-BmcHMFrr.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/page-D1Iu-Ten.js">
-  <link rel="modulepreload" crossorigin href="../../assets/duel-BkGW0uSq.js">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
+  <script type="module" crossorigin src="../../assets/apples-BycbbTyQ.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-BkVhV5h0.js">
+  <link rel="modulepreload" crossorigin href="../../assets/duel-DV0VW1Si.js">
   <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
   <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
   <link rel="stylesheet" crossorigin href="../../assets/page-B2uGUegQ.css">

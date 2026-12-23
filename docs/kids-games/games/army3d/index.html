@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Army Rush 3D</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
@@ -19,6 +19,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
 </head>
 <body>
   <p><a href="../army/index.html?view=3d">🪖 Army Rush</a></p>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Slide Puzzle</title>
   <style>.board{gap:8px;width:min(100%,420px);display:grid}.tile{aspect-ratio:1;font:inherit;color:#fff;box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;border:none;border-radius:16px;font-size:clamp(1.8rem,9vw,3rem);font-weight:700}.tile.blank{box-shadow:none;cursor:default;background:0 0}.tile.home{outline-offset:-8px;outline:4px solid #fff}.tile:focus-visible{outline:4px solid var(--ink);outline-offset:2px}</style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -14,9 +14,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script type="module" crossorigin src="../../assets/slide-DbO1AG19.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/page-D1Iu-Ten.js">
-  <link rel="modulepreload" crossorigin href="../../assets/choice-jNMacIXC.js">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
+  <script type="module" crossorigin src="../../assets/slide-C1yHri9w.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-BkVhV5h0.js">
+  <link rel="modulepreload" crossorigin href="../../assets/choice-BhQ5vStK.js">
   <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
   <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
   <link rel="stylesheet" crossorigin href="../../assets/page-B2uGUegQ.css">

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Four in a Row</title>
   <style>html,body{height:100%;overflow:hidden}body{padding:0}#stage{flex-direction:column;align-items:center;padding:16px;transition:transform .8s ease-in-out;display:flex;position:fixed;inset:0;overflow:hidden}#stage.flipped{transform:rotate(180deg)}.face{cursor:pointer;justify-content:center;align-items:center;gap:8px;margin-top:10px;font-size:1rem;display:flex}.face input{width:22px;height:22px;accent-color:var(--purple)}.turn{color:#fff;box-shadow:var(--shadow);border-radius:999px;margin-bottom:12px;padding:6px 22px;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:700;transition:background .3s}.turn.p0{background:#e63946}.turn.p1{background:#f4a300}.board{background:var(--blue);border-radius:var(--radius);width:min(100%,560px,116.667dvh - 268.333px);box-shadow:var(--shadow);touch-action:manipulation;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;display:grid;overflow:hidden}.cell{aspect-ratio:1;background:var(--bg);cursor:pointer;border:none;border-radius:50%;padding:0;position:relative}.cell .disc{transform-origin:50% 100%;border-radius:50%;position:absolute;inset:0}.disc.p0{background:radial-gradient(circle at 35% 30%,#ff8a92 0 12%,#e63946 45%,#b81f2c 100%);box-shadow:inset 0 0 0 3px #00000026}.disc.p1{background:radial-gradient(circle at 35% 30%,#fff1a8 0 12%,#ffc300 45%,#d99a00 100%);box-shadow:inset 0 0 0 3px #0000001f}.cell.win .disc{transform-origin:50%;animation:.35s ease-in-out infinite alternate glow;box-shadow:inset 0 0 0 5px #fff,0 0 14px 4px #fff}@keyframes glow{to{transform:scale(.86)}}.board{position:relative}.crack{pointer-events:none;width:100%;height:100%;position:absolute;inset:0;overflow:visible}.crack polyline{fill:none;stroke:#2b2d42;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1px;animation:.35s ease-out forwards crack}.crack.big polyline{stroke:#fff;stroke-width:4px;filter:drop-shadow(0 0 2px #2b2d42);animation-duration:.7s}@keyframes crack{to{stroke-dashoffset:0}}.shards{pointer-events:none;z-index:10;position:absolute;inset:0;overflow:hidden}.shards .piece{box-sizing:border-box;margin:0;position:absolute}.shards .disc.piece{border-radius:50%}@media (prefers-reduced-motion:reduce){.cell.win .disc{animation:none}.crack polyline{stroke-dashoffset:0;animation:none}}</style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -14,8 +14,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script type="module" crossorigin src="../../assets/connect4-B3yKj5eT.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/page-D1Iu-Ten.js">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
+  <script type="module" crossorigin src="../../assets/connect4-BrFTBSgV.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-BkVhV5h0.js">
   <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
   <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
   <link rel="stylesheet" crossorigin href="../../assets/page-B2uGUegQ.css">

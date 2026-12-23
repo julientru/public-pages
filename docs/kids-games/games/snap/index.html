@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Snap Match</title>
   <style>.target{aspect-ratio:1;background:var(--yellow);width:min(22vw,13dvh,110px);box-shadow:var(--shadow);border-radius:50%;place-items:center;font-size:min(14vw,8dvh,66px);display:grid}.choices{grid-template-columns:repeat(3,1fr);gap:10px;display:grid}.choice{aspect-ratio:1;background:var(--card);width:min(26vw,14dvh,120px);box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;border:none;border-radius:18px;padding:0;font-size:min(15vw,8dvh,68px);line-height:1}.choice.right{background:var(--green)}.choice.wrong{background:var(--accent)}.side.frozen .choices{opacity:.4}</style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -14,9 +14,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script type="module" crossorigin src="../../assets/snap-CukgpSB0.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/page-D1Iu-Ten.js">
-  <link rel="modulepreload" crossorigin href="../../assets/duel-BkGW0uSq.js">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
+  <script type="module" crossorigin src="../../assets/snap-DJyBOVcm.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-BkVhV5h0.js">
+  <link rel="modulepreload" crossorigin href="../../assets/duel-DV0VW1Si.js">
   <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
   <link rel="stylesheet" crossorigin href="../../assets/page-B2uGUegQ.css">
   <link rel="stylesheet" crossorigin href="../../assets/duel-B61Latti.css">

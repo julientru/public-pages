@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Bruno Délire</title>
   <style>@font-face{font-family:PS2P;src:url(../../assets/press-start-2p-_wFEWmAB.woff2)format("woff2");font-display:block}html,body{height:100%;overflow:hidden}body{padding:0}#stage{padding:max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));-webkit-user-select:none;user-select:none;touch-action:none;flex-direction:column;display:flex;position:fixed;inset:0}.hud{align-items:center;gap:6px;display:flex}.hud .btn{cursor:pointer;min-width:44px;min-height:44px;padding:4px 8px;font-size:1.2rem}.hud h1{flex:1;margin:0;font-size:clamp(1.1rem,5vw,1.6rem)}.hud h1 .game-icon{vertical-align:-.2em;display:inline-block}.hud h1 .icon{width:1.2em;height:1.2em;display:block}.hud h1 .icon.two{width:2.55em}.hud h1 .game-icon.p2,body.two .hud h1 .game-icon.p1{display:none}body.two .hud h1 .game-icon.p2{display:inline-block}#main{flex-direction:column;flex:1;justify-content:center;align-items:center;gap:14px;min-height:0;display:flex}#main.wide{flex-direction:row;gap:20px}#tv{background:#2b2b33;border-radius:22px;flex:none;padding:12px;position:relative;box-shadow:0 6px #00000040,inset 0 0 0 3px #444}#tv:after{content:"";pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000001a 2px 3px);border-radius:8px;position:absolute;inset:12px;box-shadow:inset 0 0 30px #00000073}#screen{aspect-ratio:256/224;width:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:none;background:#000;border-radius:8px;display:block}.live{z-index:2;color:#fff;background:#e02020;border-radius:6px;padding:4px 6px;font:9px PS2P,monospace;position:absolute;top:-7px;right:18px}.keypad{background:#3a3a44;border-radius:24px;flex:none;grid-template-rows:repeat(4,1fr);grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;display:grid;box-shadow:0 6px #00000040}.key{color:#9a9aa6;cursor:pointer;touch-action:none;background:#5a5a66;border:0;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:0;padding:0;font:16px PS2P,monospace;display:flex;box-shadow:0 4px #222}.key .lab{white-space:nowrap;max-width:100%;min-height:1em;font:700 .75rem Comic Sans MS,Chalkboard SE,system-ui,sans-serif;overflow:hidden}.key.on{color:#2b2d42;background:#ffd93d}.key.ok{color:#fff;background:#6bcb77}.key.sel{outline-offset:-3px;outline:3px solid #fff}.key.down{filter:brightness(.9);transform:translateY(3px);box-shadow:0 1px #222}body.two #main{flex-direction:row;gap:12px}body.two.swapped #main{flex-direction:row-reverse}.side{flex-direction:column;flex:none;align-items:center;gap:6px;display:flex}.side .who{color:#fff;border-radius:10px;padding:4px 10px;font:10px PS2P,monospace}.side.p1 .who{background:#d82800}.side.p2 .who{background:#00a800}.side.p1 .keypad{background:#5c2a22;box-shadow:0 6px #00000040,inset 0 0 0 4px #d82800}.side.p2 .keypad{background:#1f4a25;box-shadow:0 6px #00000040,inset 0 0 0 4px #00a800}.side.p1 .key.on:not(.ok){background:#ff8a70}.side.p2 .key.on:not(.ok){background:#8ee08a}.side .keypad{gap:6px;padding:10px}.side .key .lab{font-size:.6rem}.side .kbd{text-align:center;font-size:.85rem;font-weight:700;display:none}@media (hover:hover) and (pointer:fine){.side .kbd{display:block}}#stage.turned{transform-origin:0 0;inset:0 auto auto 0;transform:translate(100vw)rotate(90deg)}</style>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -14,12 +14,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Kids Games">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <script type="module" crossorigin src="../../assets/bruno-D4rJ2SUm.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/page-D1Iu-Ten.js">
+  <style>html{touch-action:pan-x pan-y}</style>
+  <script>for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,(e)=>e.preventDefault(),{passive:false});</script>
+  <script type="module" crossorigin src="../../assets/bruno-BZJsHTR1.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/page-BkVhV5h0.js">
   <link rel="modulepreload" crossorigin href="../../assets/test-hooks-D0wrjOlO.js">
   <link rel="modulepreload" crossorigin href="../../assets/array-BvMJdLvd.js">
-  <link rel="modulepreload" crossorigin href="../../assets/badges-eQBW4Zt_.js">
-  <link rel="modulepreload" crossorigin href="../../assets/sound-BLf7lBWw.js">
+  <link rel="modulepreload" crossorigin href="../../assets/badges-CU237tds.js">
+  <link rel="modulepreload" crossorigin href="../../assets/sound-BbX830i0.js">
   <link rel="modulepreload" crossorigin href="../../assets/art-C2wiBuy-.js">
   <link rel="modulepreload" crossorigin href="../../assets/random-CRW5Ffix.js">
   <link rel="stylesheet" crossorigin href="../../assets/page-B2uGUegQ.css">
